@@ -147,6 +147,7 @@ export const level2 = {
   locks: [
     {
       id: 'lock-violet',
+      feeds: ['prism-u', 'lens-a', 'mirror-a'],
       element: 'violet',
       name: 'Violet Lock',
       x: 1260,
@@ -158,6 +159,7 @@ export const level2 = {
     },
     {
       id: 'lock-solar',
+      feeds: ['prism-u', 'lens-c'],
       element: 'solar',
       name: 'Solar Lock',
       x: 1180,
@@ -169,6 +171,7 @@ export const level2 = {
     },
     {
       id: 'lock-azure',
+      feeds: ['prism-d', 'lens-d'],
       element: 'azure',
       name: 'Azure Lock',
       x: 1180,
@@ -180,6 +183,7 @@ export const level2 = {
     },
     {
       id: 'lock-ember',
+      feeds: ['prism-d', 'lens-e', 'filter-e'],
       element: 'ember',
       name: 'Ember Lock',
       x: 1200,
@@ -191,6 +195,7 @@ export const level2 = {
     },
     {
       id: 'lock-tidal',
+      feeds: ['prism-u', 'lens-b'],
       element: 'tidal',
       name: 'Tidal Lock',
       x: 1180,
@@ -281,24 +286,50 @@ export const level2 = {
     { x: 40, y: 600, w: 46, h: 200, kind: 'pillar' },
   ],
 
-  tutorial: [
+  /**
+   * Level 2 teaches its two hazards before either can punish the player:
+   * the walkway and the noise it answers to, then the tide cycle.
+   */
+  tutorialSteps: [
     {
+      id: 'overview',
       title: 'Atoll Node 07',
-      text: 'Two intakes, two gratings. Each grating resolves its spectrum onto a bank of collection nodes — every node catches a different pair of bands.',
-      until: 'time',
-      duration: 10,
+      text: 'Two intakes, two gratings. Each grating resolves its spectrum onto a bank of collection nodes, and every node catches a different pair of bands.',
+      focus: { kind: 'component', id: 'prism-u' },
+      advance: { on: 'acknowledge' },
+      cta: 'Next',
     },
     {
+      id: 'objectives',
+      title: 'Four locks, plus one',
+      text: 'Four locks are required to restore this shelf. The Tidal Lock is a bonus \u2014 leaving it dark costs you nothing, but all five is a perfect reading.',
+      focus: { kind: 'lock', id: 'lock-tidal' },
+      advance: { on: 'acknowledge' },
+      cta: 'Next',
+    },
+    {
+      id: 'sentries',
       title: 'The walkway listens',
-      text: 'Sentries patrol the centre. They answer to sound, never to light. Fine adjustments carry about a hundred units; a fast adjustment carries more than twice as far.',
-      until: 'time',
-      duration: 11,
+      text: 'Two sentries patrol the centre. They answer to sound, never to light. Inspecting is silent; adjusting is not. A fine adjustment carries about 95 units, a fast one about 225, an intake surge about 335.',
+      focus: { kind: 'walkway' },
+      advance: { on: 'acknowledge' },
+      cta: 'Next',
     },
     {
+      id: 'noise-demo',
+      title: 'Make one adjustment',
+      text: 'Rotate the Upper Grating Prism and watch the Disturbance meter rise. This one sits far from the walkway, so it is safe. Awareness falls again whenever the water goes still.',
+      focus: { kind: 'component', id: 'prism-u' },
+      advance: { on: 'rotate', target: 'prism-u' },
+      hint: 'Scroll the mouse wheel, or hold \u2190 / \u2192.',
+    },
+    {
+      id: 'tides',
       title: 'Calcifying barriers',
-      text: 'Each gate warns in amber before it seals. A sealed corridor stops light outright — reroute around it, or hold until it recedes.',
-      until: 'time',
-      duration: 11,
+      text: 'Three gates seal on a fixed tide cycle. Each warns in amber first, and the Tide Cycle card counts the seconds down. A sealed corridor stops light outright \u2014 route around it, or wait it out.',
+      focus: { kind: 'barrier', id: 'tide-upper' },
+      advance: { on: 'acknowledge' },
+      cta: 'Begin',
     },
   ],
 

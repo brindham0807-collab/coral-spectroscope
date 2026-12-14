@@ -30,6 +30,9 @@ import {
 import { NoiseSystem, noiseTierName } from './NoiseSystem.js';
 import { createSentry, resetSentry, updateSentry, groupAwareness, SentryState } from './Sentry.js';
 import { createBarrier, resetBarrier, updateBarrier, focusBarrier } from './TideSystem.js';
+import { TutorialEngine } from './TutorialEngine.js';
+import { History, snapshot } from './History.js';
+import { hintFor, MAX_HINT_TIER } from './HintSystem.js';
 
 export const Phase = Object.freeze({
   PLAYING: 'playing',
@@ -98,10 +101,18 @@ export class LevelState {
     this.shakeT = 0;
     this.shakeMag = 0;
 
-    // Tutorial beats
-    this.tutorialIndex = 0;
-    this.tutorialTimer = 0;
-    this.firedBeats = new Set();
+    // Interactive tutorial. Skipped levels simply author no steps.
+    this.tutorial = new TutorialEngine(data.tutorialSteps ?? [], {
+      onStep: (step, i) => this._emit('tutorial:step', { id: step.id, index: i }),
+      onComplete: (reason) => this._emit('tutorial:complete', { reason }),
+    });
+    this.tutorialEnabled = true;
+
+    // Undo / redo over player adjustments, and the graduated hint ladder.
+    this.history = new History();
+    this.hintTier = 0;
+    this.hint = null;
+    this.hintsUsed = 0;
 
     this.events = [];
     this.reset();
@@ -145,9 +156,11 @@ export class LevelState {
     this.shakeT = 0;
     this.shakeMag = 0;
 
-    this.tutorialIndex = 0;
-    this.tutorialTimer = 0;
-    this.firedBeats.clear();
+    this.tutorial.reset();
+    this.history.clear();
+    this.hintTier = 0;
+    this.hint = null;
+    this.hintsUsed = 0;
     this.events.length = 0;
 
     // Trace once so the first frame already shows a correct beam.
@@ -157,6 +170,9 @@ export class LevelState {
 
   /** Queue an event for the audio / FX layer to drain. */
   _emit(name, payload = {}) {
+    // The tutorial listens to the same event stream the audio layer does,
+    // so a step can never wait on something the simulation does not send.
+    if (this.tutorial && !name.startsWith('tutorial:')) this.tutorial.note(name, payload);
     this.events.push({ name, payload });
     if (this.hooks.onEvent) this.hooks.onEvent(name, payload);
   }
@@ -239,6 +255,7 @@ export class LevelState {
     }
 
     this._advanceTutorial(dt);
+    if (this.hintTier > 0) this.refreshHint();
     this._decayVisuals(dt);
   }
 
@@ -350,6 +367,7 @@ export class LevelState {
   rotateSelected(steps, coarse = false) {
     const c = this.selected;
     if (!c || !c.rotatable || this.phase !== Phase.PLAYING) return false;
+    this._recordHistory();
     const def = c.def;
     const step = (def.rotationStep ?? 5 * DEG) * (coarse ? 3 : 1);
     c.rotation = normAngle(c.rotation + step * steps);
@@ -400,6 +418,7 @@ export class LevelState {
   retuneSelected(dir = 1) {
     const c = this.selected;
     if (!c || !c.def.cyclable || this.phase !== Phase.PLAYING) return false;
+    this._recordHistory();
     const n = FILTER_PRESETS.length;
     const next = (((c.presetIndex + dir) % n) + n) % n;
     this._applyFilterPreset(c, next);
@@ -480,53 +499,169 @@ export class LevelState {
   }
 
   /* ------------------------------------------------------------------ */
-  /* tutorial beats                                                      */
+  /* undo, redo and hints                                                */
   /* ------------------------------------------------------------------ */
 
+  /** Snapshot the network before a change. Drags call this once, on grab. */
+  _recordHistory() {
+    this.history.record(snapshot(this.components));
+  }
+
+  /** Called when a drag begins, so the whole drag is one undo step. */
+  beginAdjustment() {
+    if (this.phase === Phase.PLAYING) this._recordHistory();
+  }
+
+  _restore(state) {
+    for (const s of state) {
+      const c = this.componentById(s.id);
+      if (!c) continue;
+      c.x = s.x;
+      c.y = s.y;
+      c.rotation = s.rotation;
+      if (c.def.cyclable && c.presetIndex !== s.presetIndex) {
+        this._applyFilterPreset(c, s.presetIndex, true);
+      }
+      c.pulse = 1;
+    }
+    this._trace();
+  }
+
+  get canUndo() {
+    return this.phase === Phase.PLAYING && this.history.canUndo;
+  }
+
+  get canRedo() {
+    return this.phase === Phase.PLAYING && this.history.canRedo;
+  }
+
+  /**
+   * Step back one adjustment. The component really does move, so it makes
+   * the same small sound a fine adjustment makes — undo is a correction,
+   * not a way to move the network for free.
+   */
+  undo() {
+    if (!this.canUndo) return false;
+    const state = this.history.undo(snapshot(this.components));
+    if (!state) return false;
+    this._restore(state);
+    this._disturb(this._centroid().x, this._centroid().y, NOISE.low, 'undo');
+    this._emit('history:undo', { depth: this.history.depth });
+    this.pushToast('Adjustment undone.', 'info');
+    return true;
+  }
+
+  redo() {
+    if (!this.canRedo) return false;
+    const state = this.history.redo(snapshot(this.components));
+    if (!state) return false;
+    this._restore(state);
+    this._disturb(this._centroid().x, this._centroid().y, NOISE.low, 'redo');
+    this._emit('history:redo', { depth: this.history.depth });
+    this.pushToast('Adjustment restored.', 'info');
+    return true;
+  }
+
+  /** Mean position of the network — where an undo's small sound comes from. */
+  _centroid() {
+    if (this.components.length === 0) return { x: this.bounds.x, y: this.bounds.y };
+    let x = 0;
+    let y = 0;
+    for (const c of this.components) {
+      x += c.x;
+      y += c.y;
+    }
+    return { x: x / this.components.length, y: y / this.components.length };
+  }
+
+  /** Ask for help. Each press escalates one tier, up to the guided answer. */
+  requestHint() {
+    this.hintTier = Math.min(MAX_HINT_TIER, this.hintTier + 1);
+    this.hint = hintFor(this, this.hintTier);
+    this.hintsUsed++;
+    this._emit('hint:shown', { tier: this.hintTier });
+    return this.hint;
+  }
+
+  /** Re-read the current tier against the live state, or clear it. */
+  refreshHint() {
+    if (this.hintTier > 0) this.hint = hintFor(this, this.hintTier);
+  }
+
+  clearHint() {
+    this.hint = null;
+    this.hintTier = 0;
+  }
+
+  get maxHintTier() {
+    return MAX_HINT_TIER;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* interactive tutorial                                                */
+  /* ------------------------------------------------------------------ */
+
+  /** Backwards-compatible marker, still used by a few call sites. */
   markBeat(name) {
-    this.firedBeats.add(name);
+    this._beats ??= new Set();
+    this._beats.add(name);
   }
 
-  get tutorialBeats() {
-    return this.data.tutorial ?? [];
+  get tutorialStep() {
+    return this.tutorialEnabled ? this.tutorial.current : null;
   }
 
-  get currentTutorial() {
-    const beats = this.tutorialBeats;
-    if (this.tutorialIndex >= beats.length) return null;
-    return beats[this.tutorialIndex];
+  get tutorialPosition() {
+    return this.tutorial.position;
+  }
+
+  get tutorialTotal() {
+    return this.tutorial.total;
+  }
+
+  get tutorialActive() {
+    return this.tutorialEnabled && !this.tutorial.isComplete;
+  }
+
+  /** Player pressed Next on an acknowledge-gated card. */
+  acknowledgeTutorial() {
+    return this.tutorial.acknowledge();
+  }
+
+  /** Player dismissed the whole sequence. */
+  skipTutorial() {
+    const did = this.tutorial.skip();
+    if (did) this.pushToast('Tutorial skipped — press ? for the controls at any time.', 'info');
+    return did;
+  }
+
+  /** Replay from the first step. */
+  replayTutorial() {
+    this.tutorialEnabled = true;
+
+    // Undo / redo over player adjustments, and the graduated hint ladder.
+    this.history = new History();
+    this.hintTier = 0;
+    this.hint = null;
+    this.hintsUsed = 0;
+    this.tutorial.reset();
+    return this.tutorial.total > 0;
+  }
+
+  /** Start a level with the tutorial already dismissed (returning players). */
+  suppressTutorial() {
+    this.tutorialEnabled = false;
+    this.tutorial.skip();
   }
 
   _advanceTutorial(dt) {
-    const beat = this.currentTutorial;
-    if (!beat) return;
-    this.tutorialTimer += dt;
-    const minTime = beat.minTime ?? 0;
-    if (this.tutorialTimer < minTime) return;
-
-    let done = false;
-    if (beat.until === 'time') done = this.tutorialTimer >= (beat.duration ?? 6);
-    else if (beat.until === 'beat') {
-      // A beat-gated card still clears itself eventually, so a player who
-      // solves the step another way is never stuck reading a stale hint.
-      done = this.firedBeats.has(beat.beat) || this.tutorialTimer >= (beat.timeout ?? 40);
-    }
-    else if (beat.until === 'lock') done = activeCount(this.locks) >= (beat.count ?? 1);
-    else if (beat.until === 'select') done = this.selectedId === beat.componentId;
-    else done = this.tutorialTimer >= (beat.duration ?? 8);
-
-    if (done) {
-      this.tutorialIndex++;
-      this.tutorialTimer = 0;
-      this._emit('tutorial:advance', { index: this.tutorialIndex });
-    }
-  }
-
-  dismissTutorial() {
-    if (this.currentTutorial) {
-      this.tutorialIndex++;
-      this.tutorialTimer = 0;
-    }
+    if (!this.tutorialEnabled || this.tutorial.isComplete) return;
+    this.tutorial.update(dt, {
+      selectedId: this.selectedId,
+      componentById: (id) => this.componentById(id),
+      lockById: (id) => this.locks.find((l) => l.id === id) ?? null,
+      activeLocks: activeCount(this.locks),
+    });
   }
 
   /* ------------------------------------------------------------------ */
@@ -547,11 +682,15 @@ export class LevelState {
 
   get lockSummary() {
     const req = requiredLocks(this.locks);
+    const bonus = this.locks.filter((l) => l.optional);
     return {
       total: req.length,
       active: req.filter((l) => l.active).length,
+      bonusTotal: bonus.length,
+      bonusActive: bonus.filter((l) => l.active).length,
       all: this.locks.length,
       allActive: activeCount(this.locks),
+      perfect: activeCount(this.locks) === this.locks.length,
     };
   }
 
@@ -560,7 +699,8 @@ export class LevelState {
     const s = this.lockSummary;
     if (this.phase === Phase.VICTORY) return 'Reef shelf restored.';
     if (this.phase === Phase.DEFEAT) return 'The network has been seized.';
-    return `${this.data.objective} (${s.active}/${s.total} locks)`;
+    const bonus = s.bonusTotal > 0 ? ` · bonus ${s.bonusActive}/${s.bonusTotal}` : '';
+    return `${this.data.objective} — main ${s.active}/${s.total}${bonus}`;
   }
 
   /** Snapshot for the end-of-level panel. */
@@ -572,6 +712,8 @@ export class LevelState {
       locks: this.lockSummary,
       peakAwareness: this.sentries.reduce((m, s) => Math.max(m, s.peakSuspicion), 0),
       detectedBy: this.detectedBy ? this.detectedBy.name : null,
+      hintsUsed: this.hintsUsed,
+      undos: this.history.future.length,
     };
   }
 }

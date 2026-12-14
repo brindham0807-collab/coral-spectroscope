@@ -14,6 +14,7 @@
 import { STAGE, PALETTE, rgba } from './Palette.js';
 import { Background } from './Background.js';
 import { drawBeams, drawSource } from './BeamArt.js';
+import { drawFocus, resolveFocus } from './FocusArt.js';
 import { drawComponent } from './ComponentArt.js';
 import { drawLock, drawLockLabel } from './LockArt.js';
 import { drawSentry, drawPatrolRoute, drawNoiseEvents } from './SentryArt.js';
@@ -245,6 +246,18 @@ export class Renderer {
     /* ---- living reef ----------------------------------------------------- */
     for (const s of level.sentries) drawSentry(ctx, s, state);
     if (level.noise.events.length) drawNoiseEvents(ctx, level.noise, this.time);
+
+    /* ---- contextual focus (tutorial / hint) --------------------------------- */
+    const focus = view.focus ?? null;
+    if (focus) {
+      const target = resolveFocus(level, focus);
+      if (target) {
+        drawFocus(ctx, target, this.time, {
+          reduceMotion: this.reduceMotion,
+          tone: focus.tone ?? 'cyan',
+        });
+      }
+    }
 
     /* ---- effects ----------------------------------------------------------- */
     this.particles.draw(ctx);

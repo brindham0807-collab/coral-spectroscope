@@ -77,6 +77,9 @@ export class Overlays {
       el('div', { class: 'overlay-actions' }, [
         button('Resume', () => this.cb.onResume?.(), { variant: 'primary' }),
         button('Restart Level', () => this.cb.onRestart?.()),
+        level.tutorialTotal > 0
+          ? button('Replay Tutorial', () => this.cb.onReplayTutorial?.(), { variant: 'ghost' })
+          : null,
         button('Controls', () => this.cb.onHelp?.(), { variant: 'ghost' }),
         button('Return to Menu', () => this.cb.onMenu?.(), { variant: 'ghost' }),
       ]),
@@ -84,9 +87,9 @@ export class Overlays {
     this._show('pause', card);
   }
 
-  showVictory(level, { isFinal, hasNext }) {
+  showVictory(level, { isFinal, hasNext, bestTime = null, isNewBest = false }) {
     const s = level.summary;
-    const bonus = level.locks.filter((l) => l.optional && l.active).length;
+    const sum = s.locks;
     const card = el('div', { class: 'cs-panel overlay-card v-win' }, [
       el('h2', { text: isFinal ? 'The Reef Remembers' : 'Shelf Restored' }),
       el('div', {
@@ -95,12 +98,18 @@ export class Overlays {
           ? 'Every elemental lock on the atoll is answering. The spectroscope network is whole.'
           : `Level ${level.data.number} complete — ${level.data.name}`,
       }),
+      sum.perfect
+        ? el('div', { class: 'oc-badge', text: '✦ Perfect reading — every lock on the shelf is open' })
+        : null,
       el('div', { class: 'overlay-stats' }, [
-        statItem('Time', formatTime(s.time)),
+        statItem('Time', formatTime(s.time), isNewBest ? 'New best' : bestTime ? `Best ${formatTime(bestTime)}` : null),
+        statItem('Main objectives', `${sum.active} / ${sum.total}`),
+        sum.bonusTotal > 0
+          ? statItem('Bonus objective', `${sum.bonusActive} / ${sum.bonusTotal}`)
+          : null,
         statItem('Adjustments', String(s.adjustments)),
-        statItem('Loud actions', String(s.loudActions)),
-        statItem('Locks opened', `${s.locks.allActive} / ${s.locks.all}`),
-        bonus > 0 ? statItem('Bonus locks', String(bonus)) : null,
+        statItem('Hints used', String(s.hintsUsed)),
+        level.data.stealth ? statItem('Loud actions', String(s.loudActions)) : null,
         level.data.stealth
           ? statItem('Peak awareness', `${Math.round(s.peakAwareness * 100)}%`)
           : null,
@@ -125,7 +134,7 @@ export class Overlays {
       el('div', { class: 'oc-body', text: copy.body }),
       el('div', { class: 'overlay-stats' }, [
         statItem('Survived', formatTime(s.time)),
-        statItem('Locks opened', `${s.locks.allActive} / ${s.locks.all}`),
+        statItem('Main objectives', `${s.locks.active} / ${s.locks.total}`),
         statItem('Loud actions', String(s.loudActions)),
       ]),
       el('div', { class: 'overlay-actions' }, [
@@ -134,6 +143,26 @@ export class Overlays {
       ]),
     ]);
     this._show('defeat', card);
+  }
+
+  /**
+   * Confirm a restart that would throw away real progress. Called only
+   * when at least one lock is open — an untouched level restarts at once.
+   */
+  showRestartConfirm(level, onConfirm, onCancel) {
+    const s = level.lockSummary;
+    const card = el('div', { class: 'cs-panel overlay-card' }, [
+      el('h2', { text: 'Restart this shelf?' }),
+      el('div', {
+        class: 'oc-sub',
+        text: `${s.allActive} ${s.allActive === 1 ? 'lock is' : 'locks are'} already open. Restarting resets every component, lock, sentry and tide timer.`,
+      }),
+      el('div', { class: 'overlay-actions' }, [
+        button('Restart', () => onConfirm(), { variant: 'danger' }),
+        button('Keep playing', () => onCancel(), { variant: 'primary' }),
+      ]),
+    ]);
+    this._show('confirm-restart', card);
   }
 
   showHelp(onClose) {
@@ -149,10 +178,11 @@ export class Overlays {
   }
 }
 
-function statItem(label, value) {
+function statItem(label, value, note = null) {
   return el('div', { class: 'os-item' }, [
     el('div', { class: 'os-label', text: label }),
     el('div', { class: 'os-value', text: value }),
+    note ? el('div', { class: 'os-note', text: note }) : null,
   ]);
 }
 
@@ -162,7 +192,11 @@ export const CONTROLS = [
   ['Move', 'Drag a movable component inside its mount'],
   ['Retune a filter', 'Q / E'],
   ['Intake surge', 'F — re-seats every beam, and is heard a long way off'],
-  ['Confirm', 'Space or Enter'],
+  ['Undo', 'Z · Ctrl/Cmd+Z · the ↶ button'],
+  ['Redo', 'X · Ctrl/Cmd+Shift+Z · the ↷ button'],
+  ['Ask for a hint', 'G · the Hint button (press again for more detail)'],
+  ['Tutorial: next step', 'N · the Next button on the card'],
+  ['Confirm / inspect', 'Space or Enter'],
   ['Cancel selection', 'Escape'],
   ['Pause', 'P'],
   ['Restart level', 'R'],

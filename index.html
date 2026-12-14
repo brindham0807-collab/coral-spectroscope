@@ -12,6 +12,23 @@
       <canvas id="stage" aria-label="Coral Spectroscope game stage" role="img"></canvas>
       <div id="ui-root"></div>
       <div id="live-region" class="sr-only" aria-live="polite" role="status"></div>
+
+      <!-- Shown by CSS alone when the window is too small or too narrow for
+           a puzzle whose point is seeing the beam. Advice, not a wall. -->
+      <div id="viewport-notice" class="viewport-notice" role="status">
+        <div class="cs-panel vn-card">
+          <h3>This window is a little tight</h3>
+          <p>
+            Coral Spectroscope is a wide puzzle: the reef shelf, the lock roster
+            and the beam all need room side by side.
+          </p>
+          <p>Widen the window, or turn a tablet or phone to landscape.</p>
+          <div class="vn-spec">Recommended: 1280 &times; 720 or larger</div>
+          <button type="button" class="cs-btn cs-btn--primary" id="viewport-dismiss">
+            Continue anyway
+          </button>
+        </div>
+      </div>
     </div>
     <noscript>
       <p style="color:#cfeef2;font-family:sans-serif;padding:2rem">

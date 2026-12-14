@@ -17,6 +17,14 @@ function boot() {
     return;
   }
 
+  // The small-window advisory is CSS-driven; dismissing it is the only
+  // behaviour it needs, and it stays dismissed for the session.
+  const notice = document.getElementById('viewport-notice');
+  const dismiss = document.getElementById('viewport-dismiss');
+  if (notice && dismiss) {
+    dismiss.addEventListener('click', () => notice.classList.add('is-dismissed'));
+  }
+
   const game = new Game(canvas, uiRoot);
   game.start();
 

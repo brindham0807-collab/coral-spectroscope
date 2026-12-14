@@ -30,7 +30,10 @@ export const level1 = {
     'A quiet shelf where the old spectroscope still draws current. Learn how the instrument separates light, and feed each elemental lock the signature it absorbs.',
   stealth: false,
   bounds: { x: 40, y: 70, w: 1520, h: 810 },
-  initialSelection: 'prism-1',
+  // Nothing starts selected: the tutorial's second step asks the player
+  // to click the prism, and a pre-selected prism would satisfy that gate
+  // before they ever touched it.
+  initialSelection: null,
 
   /** Ambient art direction for this shelf. */
   decor: {
@@ -107,6 +110,7 @@ export const level1 = {
   locks: [
     {
       id: 'lock-verdant',
+      feeds: ['prism-1'],
       element: 'verdant',
       name: 'Verdant Lock',
       x: 1150,
@@ -118,6 +122,7 @@ export const level1 = {
     },
     {
       id: 'lock-azure',
+      feeds: ['prism-1', 'lens-1', 'mirror-1', 'filter-1'],
       element: 'azure',
       name: 'Azure Lock',
       x: 1100,
@@ -138,33 +143,66 @@ export const level1 = {
     { x: 40, y: 70, w: 1520, h: 36, kind: 'shelf' },
   ],
 
-  tutorial: [
+  /**
+   * The interactive onboarding sequence. Each step waits on a real player
+   * action; `validateSteps` proves every gate is reachable in this level.
+   */
+  tutorialSteps: [
     {
-      title: 'Atoll Node 01',
-      text: 'The intake carries white light — every wavelength at once. Click a component to inspect it, then use the mouse wheel or ← → to rotate.',
-      until: 'time',
-      duration: 9,
+      id: 'objective',
+      title: 'The instrument',
+      text: 'The intake on the left pours white light into the network \u2014 all seven wavelength bands at once. Separate them, and deliver the right combination to each elemental lock.',
+      focus: { kind: 'source', id: 'intake-1' },
+      advance: { on: 'acknowledge' },
+      cta: 'Show me the prism',
     },
     {
+      id: 'select-prism',
+      title: 'Select the prism',
+      text: 'Click the Primary Dispersion Prism, ringed on the stage. Selecting is free: it makes no sound and changes nothing.',
+      focus: { kind: 'component', id: 'prism-1' },
+      advance: { on: 'select', target: 'prism-1' },
+      hint: 'Click the glowing ring, or press Tab to cycle through the network.',
+    },
+    {
+      id: 'dispersion',
       title: 'Dispersion',
-      text: 'The prism re-emits the spectrum as a fan along its facing. Green leaves straight along the facing; violet trails counter-clockwise, red clockwise. Aim the green band at the Verdant Lock.',
-      until: 'lock',
-      count: 1,
-      minTime: 1.5,
+      text: 'The prism re-emits the spectrum as a 34\u00b0 fan along its facing. Green leaves straight ahead, violet trails counter-clockwise, red clockwise. Rotate it and watch the fan sweep.',
+      focus: { kind: 'component', id: 'prism-1' },
+      advance: { on: 'rotate', target: 'prism-1' },
+      hint: 'Scroll the mouse wheel over the stage, or hold \u2190 / \u2192.',
     },
     {
-      title: 'Collimation',
-      text: 'Blue and cyan fall into the lens aperture. A lens gathers whatever enters and sends it all out along its own axis — rotate it toward the mirror above.',
-      until: 'beat',
-      beat: 'rotated-lens',
-      minTime: 1,
+      id: 'routing',
+      title: 'Collecting a pair',
+      text: 'A lens gathers whatever enters its aperture and re-emits it along its own axis. Blue and cyan fall into this one. Select it and rotate it \u2014 the output follows the lens, not the incoming angle.',
+      focus: { kind: 'component', id: 'lens-1' },
+      advance: { on: 'rotate', target: 'lens-1' },
+      hint: 'Click the Collimating Lens first, then scroll.',
     },
     {
-      title: 'Reflection and absorption',
-      text: 'The mirror bounces light off its bright face at an equal angle. Beyond it, the filter only passes the band it is tuned to — press Q or E to retune it.',
-      until: 'lock',
-      count: 2,
-      minTime: 1,
+      id: 'filters',
+      title: 'Filters subtract',
+      text: 'A filter passes only the bands it is tuned to and absorbs the rest. This one starts on Green, which blocks everything the Azure Lock needs. Select it and retune.',
+      focus: { kind: 'component', id: 'filter-1' },
+      advance: { on: 'retune', target: 'filter-1' },
+      hint: 'Q and E step the pass-band backwards and forwards.',
+    },
+    {
+      id: 'locks',
+      title: 'Reading a lock',
+      text: 'The panel on the right lists every lock. NEED is the signature it absorbs, GOT is what is arriving now, and the line underneath says exactly what is missing.',
+      focus: { kind: 'lock', id: 'lock-azure' },
+      advance: { on: 'acknowledge' },
+      cta: 'Got it',
+    },
+    {
+      id: 'first-lock',
+      title: 'Open your first lock',
+      text: 'The Verdant Lock absorbs green alone \u2014 the band that leaves the prism straight along its facing. Aim it, and hold steady while the lock charges.',
+      focus: { kind: 'lock', id: 'lock-verdant' },
+      advance: { on: 'lockCount', count: 1 },
+      hint: 'Set the prism facing to about 0\u00b0 so green runs level into the lock.',
     },
   ],
 

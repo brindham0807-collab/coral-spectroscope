@@ -1,269 +1,198 @@
-# Coral Spectroscope — technical architecture
+# Architecture
 
-## Design rules
+Coral Spectroscope is a plain ES-module project: no engine, no framework, no
+runtime dependencies. Vite bundles it; Vitest tests it. Everything that
+happens on screen is derived from a simulation that can run entirely without a
+canvas, which is why the test suite can drive whole levels headlessly.
 
-Four rules shaped everything else:
+## The two rules
 
-1. **The simulation never reads the renderer.** `LevelState` and everything
-   under `src/optics` and `src/world` run headless; every test in `tests/`
-   constructs real levels and steps them in Node with no DOM at all.
-2. **The beam you see is the beam that was traced.** `Renderer` draws the
-   segment list the propagator produced. Decorative particles never feed back
-   into puzzle outcomes.
-3. **Determinism.** Given the same inputs and the same fixed timestep, two runs
-   produce byte-identical trajectories. The seeded PRNG is used for coral
-   silhouettes and plankton, never for gameplay.
-4. **One source of truth.** A level in progress is exactly one `LevelState`.
-   Restart calls `reset()` on that object; nothing is rebuilt and nothing
-   survives.
+Two constraints shape the whole codebase.
 
-## Layers
+**1. The simulation never reads the renderer.** `LevelState` and everything
+under `src/optics/` and `src/world/` can run in Node with no DOM. The renderer
+is a pure function of state: it draws what the simulation already resolved and
+writes nothing back. This is what makes "the visible beam is the simulated
+beam" true by construction rather than by discipline.
 
-```
-          main.js
-             │
-          Game.js ──────────── Loop.js (fixed step 1/60 + rAF render)
-         ╱    │    ╲
-   Input   LevelState   Renderer ── Background / BeamArt / ComponentArt /
-     │         │                     LockArt / SentryArt / TideArt / Particles
-   intents  ┌──┴──────────────┐
-            │ optics  world   │     UI (DOM) ── Menu / Hud / Tutorial / Overlays
-            │ Spectrum Noise  │
-            │ Components      │     AudioEngine (Web Audio, procedural)
-            │ Propagator      │
-            │ LockValidator   │
-            │ Sentry  Tide    │
-            └─────────────────┘
-                   ▲
-             levels/*.js  (pure data + authored solutions)
-```
+**2. Optics are integer arithmetic.** A beam's colour content is a 7-bit
+bitmask, not a float. There is no accumulated error to drift, so a test can
+assert an exact band set and a puzzle's solution is reproducible to the bit.
 
-Dependencies point one way: `levels → world → optics → core`. The render and UI
-layers read simulation state and never mutate it. `Game` is the only module that
-translates player intent into state changes, and the only one that turns
-simulation events into sound.
-
----
-
-## The spectral model
-
-`src/optics/Spectrum.js` represents the seven bands as **bits of a single
-integer**:
+## Layout
 
 ```
-violet blue cyan green yellow orange red
-  1     2    4     8     16     32    64      MASK_WHITE = 127
+src/
+  main.js              entry point; mounts the shell, wires the size advisory
+  core/
+    Game.js            application shell: screens, input intents, persistence
+    Loop.js            rAF render loop + fixed-step simulation accumulator
+    MathUtils.js       angles, clamps, geometry helpers
+    Random.js          seeded mulberry32 — art only, never gameplay
+  optics/
+    Spectrum.js        the 7-band model: masks, mixing, naming, wavelengths
+    Components.js      component definitions, filter presets, interaction shapes
+    Propagator.js      the ray tracer — traceWorld()
+    LockValidator.js   lock construction, signature matching, charge and latch
+  world/
+    LevelState.js      the single source of truth for a level in progress
+    TutorialEngine.js  headless tutorial state machine + validateSteps()
+    HintSystem.js      three-tier contextual hints derived from live state
+    History.js         undo/redo over component snapshots
+    Sentry.js          the six-state sentry AI
+    NoiseSystem.js     noise events, radius, spatial and temporal falloff
+    TideSystem.js      deterministic barrier cycle
+  render/
+    Renderer.js        layer order and the letterbox transform
+    Background.js      parallax reef, water, light shafts
+    BeamArt.js         beams, chevrons, flares, blocked markers
+    ComponentArt.js    prisms, lenses, mirrors, filters, splitters
+    LockArt.js         elemental locks and their labels
+    SentryArt.js       sentries, patrol routes, noise rings
+    TideArt.js         calcifying barriers and occluder edges
+    CoralArt.js        procedural coral
+    FocusArt.js        the tutorial/hint highlight ring and pointer
+    Particles.js       bounded particle field
+    Palette.js         colour tokens and the stage constants
+  ui/
+    Hud.js             objective, lock roster, inspector, assist buttons, toasts
+    Menu.js            main menu, level select, instructions, audio settings
+    Overlays.js        pause, victory, defeat, controls, restart confirmation
+    Tutorial.js        the tutorial card (a view over TutorialEngine)
+    dom.js             tiny element helpers
+  input/
+    InputManager.js    raw events → named intents
+  levels/
+    level1.js          The First Dispersion
+    level2.js          The Silent Current
+  styles/main.css      design tokens and the responsive ladder
 ```
 
-Every optical question is then an exact integer operation with no floating-point
-drift:
+## The optical model
 
-| Question | Expression |
-|---|---|
-| Does this beam carry cyan? | `mask & 4` |
-| What does the filter pass? | `mask & passMask` |
-| Is the signature satisfied? | `(received & required) === required` |
-| What is still missing? | `required & ~received` |
-| Is a refused band present? | `received & forbidden` |
+Seven bands, one bit each:
 
-This is also why the tests can assert things like "the upper grating resolves
-onto exactly `0b0000011`, `0b0001100` and `0b0110000`" rather than comparing
-colours or pixel positions.
+| Band | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
+|---|---|---|---|---|---|---|---|
+| Bit | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
 
----
+White light is `MASK_WHITE = 127`. A filter is a bitwise AND. A lock's
+signature is satisfied when `(received & required) === required`. "Missing
+bands" is `required & ~received`. Every optical question reduces to an integer
+operation.
 
-## Light propagation
+### The tracer
 
-`src/optics/Propagator.js` exposes one function, `traceWorld(world)`, which
-returns `{ segments, receipts, stats }`.
+`traceWorld()` is a breadth-first walk over a beam queue. Each beam is
+advanced to its nearest hit; what happens there depends on the component's
+interaction shape:
 
-It is a breadth-first beam queue. Each beam is a ray with an origin, direction,
-spectral mask and intensity. For each beam the tracer finds the **nearest** hit
-across components, locks, barriers, occluders and the level bounds, emits one
-segment up to that point, and queues whatever the hit produces.
+- **Surface** (mirror, splitter) — reflects from the exact strike point, and
+  only on the bright face. Light striking the back face is absorbed.
+- **Aperture** (prism, lens, filter) — is re-emitted from the component's
+  optical centre, which is what makes a chain of nodes predictable.
 
-Two interaction shapes:
+Bounded by design: depth 14, 260 segments, 400 queued beams, minimum intensity
+0.05. A pathological level cannot hang the frame.
 
-- **`SURFACE`** (mirror, splitter) — ray/segment intersection against the plate.
-  Direction-dependent: the reflective face is the one whose normal opposes the
-  incoming ray (`d·n < 0`); light hitting the dark back face is absorbed. The
-  outgoing beam leaves from the exact strike point.
-- **`APERTURE`** (prism, lens, filter) — ray/circle intersection, and the
-  outgoing beam leaves from the **component's optical centre**, not the entry
-  point. This is what makes a lens behave like a converging element and what
-  makes level geometry robust: every band entering an aperture leaves from one
-  predictable point.
+Component behaviours:
 
-Per-kind behaviour lives in `COMPONENT_KINDS[kind].interact(comp, beam)`:
+- **Prism** fans the spectrum across 34°, green along the facing, violet
+  counter-clockwise, red clockwise.
+- **Lens** collimates: whatever enters leaves along the lens axis, spectrum
+  intact. This is what makes a "grating bank" work — a lens placed on the
+  bisector between two adjacent bands catches exactly that pair.
+- **Mirror** reflects about its normal, front face only.
+- **Filter** passes its tuned preset and absorbs the rest.
+- **Splitter** passes one copy straight through and reflects a second.
 
-- **Prism** — one outgoing beam per band present, at
-  `rotation + bandFan(index) * (PRISM_FAN / 2)` with `PRISM_FAN = 34°`. Green
-  (index 3) has fan 0, so it leaves exactly along the facing; the fan is read
-  against the grating normal the way a diffraction grating would be.
-- **Lens** — one outgoing beam along the lens axis, mask preserved, tiny
-  intensity gain.
-- **Filter** — `mask & passMask`; direction unchanged; a zero result terminates
-  the beam.
-- **Mirror** — reflect about the plate normal.
-- **Splitter** — one transmitted beam, one reflected beam, each at half
-  intensity.
+## Simulation timing
 
-### Safety limits
+`Loop.js` renders on `requestAnimationFrame` and steps the simulation on a
+fixed `1/60` accumulator. Gameplay timing therefore does not vary with frame
+rate, and a test stepping `1/60` by hand sees exactly what a player sees.
 
-An optical network can be made to loop. `TRACE_LIMITS` bounds it:
-depth 14, 260 segments, 400 queued beams, minimum intensity 0.05. A visited set
-keyed by `componentId | mask | quantisedAngle` stops two facing mirrors from
-trapping a beam. The tests assert that facing mirrors and a prism sealed in a box
-both terminate, and that a trace repeated on identical input is identical.
+## State ownership
 
-### Receipts
+`LevelState` is the single source of truth for a level in progress: components,
+locks, beams, sentries, barriers, noise, phase, tutorial, hints and history. It
+emits a flat event stream (`_emit`) that the audio layer, the renderer's effect
+system and the tutorial engine all consume. The tutorial listening to the same
+stream the audio does is deliberate: a step cannot wait for an event that the
+simulation never sends, because there is only one stream and `validateSteps()`
+checks every gate against the real level data.
 
-Every lock that light reaches collects a *receipt*: the accumulated mask,
-intensity, contributing beam count, and whether a barrier interrupted the route.
-`LockValidator` consumes receipts, not geometry, which keeps validation and
-explanation in one place.
+`reset()` rebuilds everything a restart must clear — components, locks, beams,
+sentry states and positions, tide phase, noise, timers, tutorial position,
+hint tier and the undo stack — so no stale state can survive.
 
----
+## Tutorial engine
 
-## Locks
+A step declares how it advances: `acknowledge`, `timer`, `select`, `rotate`,
+`retune`, `move`, `lit`, `lockActive` or `lockCount`. Interaction gates are
+satisfied only by events that arrive *while that step is current*, so an
+earlier action cannot satisfy a later step. Any step may declare a `fallback`
+in seconds as a safety valve. `validateSteps()` runs against real level data in
+the test suite and rejects a gate that could never fire.
 
-`createLock` builds a lock from `ELEMENTS` (azure, verdant, solar, violet, ember,
-tidal). Each element has a unique accent colour **and** a unique polygon side
-count **and** a unique glyph, so locks are distinguishable without colour.
+## Hints
 
-The lifecycle is `dormant → partial / rejected → charging → active`. A lock
-charges at `dt / holdTime` while its signature holds, bleeds at 0.55/s when the
-signature breaks (so a brief interruption costs progress but never resets the
-puzzle), and latches permanently once it reaches 1.
+`HintSystem` derives all three tiers from the live puzzle. Tier 1 names the
+focus lock and its missing bands. Tier 2 explains the optics — whether a
+barrier has sealed the route, or nothing is arriving, and names the supply
+chain. Tier 3 diffs the current component configuration against the level's
+authored `solution` — the same solution the level tests prove completable — and
+states the exact adjustment. Because tier 3 and the completability test read
+the same data, a hint cannot contradict the simulation.
 
-`explainLock()` produces the player-facing reason for every non-open state —
-missing bands, no light at all, a sealed route, too faint, a refused band. The
-HUD prints it verbatim. This is the mechanism behind the requirement that the
-player always understands *why* a lock is not activating.
+Each lock declares `feeds`, the ordered chain of components that supply it;
+that is how a hint names a component rather than pointing vaguely at a lock.
 
----
+## Undo
 
-## Noise and sentries
-
-`NoiseSystem` holds a bounded, pooled list of disturbance events. An event's
-audible radius is `loudness * baseRadius` (430 units), with linear spatial
-falloff and temporal decay over its 1.25 s life. `loudnessAt(x, y)` returns what
-a listener at a point currently hears — strongest event wins.
-
-`Sentry` is an explicit state machine:
-
-| State | Behaviour |
-|---|---|
-| `dormant` | asleep; never closes on anything |
-| `patrolling` | walks its waypoint route at 56 u/s |
-| `suspicious` | slows, turns toward the sound |
-| `alert` | moves to the sound at 118 u/s |
-| `searching` | sweeps the area for 3.4 s |
-| `recovering` | returns to the route, suspicion decaying |
-
-Suspicion rises at `gain * perceived` and decays at `decay` (or `recoverDecay`
-while recovering), with thresholds at 0.26 (suspicious), 0.62 (alert) and 1.0
-(capture), a 1.5 s grace period after spawn, and a floor of 0.08. Detection only
-ever happens at full suspicion, so there is always a visible escalation first.
-
-Two bugs found during testing and fixed in the AI rather than in the test:
-
-- a sentry standing on the noise source oscillated between `alert` and
-  `searching` forever — `searching` now only breaks off for a sound more than
-  60 units away;
-- residual suspicion with no live sound made a sentry re-investigate a spot it
-  had already given up on — `recovering` now requires a live perception to
-  re-engage, and resumes `searching` rather than `alert` when already on the spot.
-
-The falloff numbers are chosen so that a low (fine) adjustment is inaudible
-beyond ~95 units. That is what makes "quiet actions never cause a false
-detection" a property of the model rather than a hope, and it is asserted
-directly in `tests/sentry.test.js`.
-
----
-
-## Tide barriers
-
-A barrier's state is a pure function of accumulated time. `phaseAt(t)` walks the
-five durations (open 9 s, warning 2.6 s, closing 1.5 s, blocked 5 s, receding
-2.2 s) plus the barrier's phase offset and returns the state and how far into it
-we are; `coverageFor()` maps that to 0..1 coverage; `applyGeometry()` turns
-coverage into the `blockX/blockY/blockW/blockH` rectangle that the tracer tests
-against. Light is blocked once coverage passes `occlusionThreshold` (0.42).
-
-Because the whole cycle is derived from one accumulator, it is learnable
-(`phaseAt(t)` and `phaseAt(t + period)` are exactly equal), it survives restart
-cleanly, and the HUD can show an honest countdown to the next transition.
-
----
-
-## Frame flow
-
-`Loop` runs a fixed-step accumulator: simulation advances in exact 1/60 s
-slices, rendering happens once per `requestAnimationFrame`. A frame longer than
-0.25 s is clamped, at most 6 catch-up steps run per frame, and if that cap is hit
-the backlog is dropped rather than spiralling.
-
-`LevelState.step(dt)` always runs in the same order, which is what makes the
-"optical simulation responds the moment a gate seals" guarantee hold:
-
-1. barriers (the environment decides what light can reach)
-2. optical trace against the world as it now stands
-3. locks consume the trace receipts
-4. noise field, then the sentries that listen to it
-5. victory check
-6. tutorial beats
-7. visual decay
-
----
+`History` stores whole-network snapshots (id, position, rotation, filter
+preset) rather than inverse operations — simpler, and immune to drift. A drag
+is one entry, not one per pointer move. Undo deliberately does not rewind lock
+charge, sentry suspicion or tide phase: those are driven by time, and rewinding
+them would make undo a way to escape the hazards for free. Undo also makes a
+small noise, because moving the network is moving the network.
 
 ## Rendering
 
-The stage is a fixed 1600×900 logical space, letterboxed into whatever viewport
-is available, with device pixel ratio capped at 2. `Renderer.toStage()` is the
-inverse transform used by input, so picking and drawing can never disagree.
+Back to front: background → patrol routes → barriers → sources → beams →
+components → locks → sentries → noise rings → focus highlight → particles →
+phase tints. The canvas letterboxes a 1600 × 900 logical stage at any window
+size, with device pixel ratio capped at 2.
 
-Static layers — the water gradient, the far parallax ridges, the coral shelf and
-the walkway — are baked once per level into offscreen canvases in
-`Background.build()`. Only beams, components, locks, sentries, barriers,
-particles and the light rays are redrawn per frame.
-
-Beams are drawn in six passes (broad halo, mid glow, chromatic fringes for
-multi-band beams, hard core, travelling pulses, terminal flares) so that an
-optical path reads differently from decoration at a glance.
-
-Particles live in a fixed-capacity pool of 420 with slot recycling, so a long
-session or repeated restarts allocate nothing new.
-
----
+Beams are drawn in passes: atmospheric halo, mid glow, chromatic fringe for
+composite beams, hard core, travelling pulses, direction chevrons, terminal
+flares. The chevrons are static so direction survives reduced motion; a beam
+stopped by a barrier gets an explicit coral cross, so "this route is sealed" is
+never left to inference.
 
 ## Audio
 
-`AudioEngine` builds its entire soundscape at runtime: master → limiter →
-destination, with separate music and SFX buses. A single 2 s pink-noise buffer
-is shared by every noise voice. Ambience is a filtered water bed with an
-LFO-swept lowpass, a four-voice detuned drone, a high shimmer band and an
-irregular bubble scheduler; cues are short self-disconnecting voices, throttled
-per key so rapid input cannot stack them.
+`AudioEngine` builds the whole soundscape procedurally with Web Audio — no
+audio files. It starts only after a trusted user gesture, as browsers require.
+Cues are driven by the same simulation event stream everything else reads, so
+a sound and the thing it describes cannot disagree. Master, ambience and
+effects are separate gain stages.
 
-Nothing starts until `unlock()` is called from a trusted gesture — `Game`
-registers one-shot `pointerdown` and `keydown` listeners for that and removes
-them once audio is running. If the context is unavailable, every cue becomes a
-no-op and the game continues.
+## Persistence
 
-The alarm bed is a single persistent node whose gain tracks live sentry
-awareness, so the stealth state is audible as well as visible.
+Two `localStorage` keys, both tolerant of absent or corrupt data:
 
----
+- `coral-spectroscope/progress/v1` — unlocked level, completions, best times
+- `coral-spectroscope/settings/v1` — volumes, mute, reduced motion, which
+  tutorials have been seen
 
-## Performance notes
+## Responsive strategy
 
-- No per-frame allocation in the hot path: the tracer reuses its queue, the
-  noise system pools events, the particle field recycles slots, and the HUD
-  updates individual text nodes rather than rebuilding DOM.
-- Every event listener is registered exactly once and removed by a matching
-  `destroy()`, so repeated level loads and restarts cannot stack handlers.
-- `Background.build()` is the only expensive operation per level load.
-- The `tests/levels.test.js` restart-hygiene tests assert that segment counts
-  are identical across five restarts, which is the cheap proxy for "the game
-  does not get slower after repeated restarts".
+The canvas letterboxes itself, so the breakpoints are only about the DOM panels
+over it. Three CSS custom properties define the left column, the right rail and
+the gap between them; the bottom row is penned between the two side columns, so
+the three regions cannot overlap at any size. Below 900 px the panels stop
+flanking the stage and flow as one scrollable column. Below 820 px, or in
+portrait on a small screen, a dismissible advisory recommends a wider window —
+the game is mouse-and-keyboard and a narrow portrait window cannot show the
+beam, the roster and the instruments at once.

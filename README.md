@@ -1,215 +1,317 @@
+<div align="center">
+
 # Coral Spectroscope
 
-An optical dispersion puzzle set inside living bioluminescent reef shelves.
+**Separate light into its seven bands and feed each elemental lock the exact
+signature it absorbs — while sound-sensitive guardians patrol the walkway and
+calcifying barriers seal your routes behind you.**
 
-You operate an ancient **atoll-current spectroscope network**: a chain of prisms,
-lenses, mirrors, filters and splitters embedded in the coral. Incoming white
-light carries all seven spectral bands at once. Your job is to separate those
-bands and deliver the right combination to each elemental absorption lock —
-without waking the sound-sensitive sentries that patrol the central walkway, and
-while calcifying tide barriers periodically seal your optical routes.
+[![Play](https://img.shields.io/badge/▶_Play-reena32.github.io-4fe3d0?style=for-the-badge)](https://reena32.github.io/coral-spectroscope/)
 
-Two complete levels, built with HTML5 Canvas 2D, ES modules and the Web Audio
-API. No game engine, no art assets, no runtime dependencies.
+[![Tests](https://img.shields.io/badge/tests-208_passing-4ce36e)](docs/TEST_REPORT.md)
+[![Build](https://github.com/reena32/coral-spectroscope/actions/workflows/deploy.yml/badge.svg)](https://github.com/reena32/coral-spectroscope/actions/workflows/deploy.yml)
+[![Dependencies](https://img.shields.io/badge/runtime_deps-0-4fe3d0)](package.json)
+[![Licence](https://img.shields.io/badge/licence-MIT-9b8cff)](LICENSE)
 
-**[Play it in your browser](https://reena32.github.io/coral-spectroscope/)** —
-deployed from `main` on every push, no install required.
+![Coral Spectroscope](docs/screenshots/10-level2-overview.jpg)
 
-![Main menu](docs/screenshots/01-main-menu.jpg)
+</div>
 
 ---
 
-## Running the game
+## What this is
 
-```bash
-npm install
-npm run dev          # http://localhost:5173
-```
+A 2D optical physics puzzle, built on HTML5 Canvas with no game engine and no
+runtime dependencies. You operate an ancient atoll-current spectroscope sunk
+into a living bioluminescent reef: white light pours in from the intake, and
+your job is to take it apart and deliver the right wavelengths to the right
+places.
 
-Build a production bundle and preview it:
+The optics are real in the sense that matters for a puzzle: a deterministic
+ray tracer over a seven-band spectral model, where every question — does this
+beam reach that lock, which bands survive this filter, what is this prism
+aiming at — is exact integer arithmetic. **The beam you see is the beam the
+simulation computed.** There are no decorative light paths.
 
-```bash
-npm run build        # emits dist/
-npm run preview      # serves dist/ on http://localhost:4173
-```
+The reef is not passive. On the second shelf, guardians on the central walkway
+listen for the noise your adjustments make, and calcifying tide barriers grow
+across your optical corridors on a fixed cycle. A route that worked a moment
+ago can be sealed, and you will have to find another one or wait.
 
-Run the automated regression suite:
+## The mechanic
 
-```bash
-npm test             # vitest run — 143 tests
-npm run test:watch
-```
+### Seven bands
 
-The build is a fully static bundle (`dist/`) with relative asset paths, so it can
-be opened from any static host or sub-path. There is no backend.
+White light is all seven at once:
 
----
-
-## How to play
-
-### The spectrum
-
-Light is modelled as seven discrete bands:
-
-| Band | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
+| | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
 |---|---|---|---|---|---|---|---|
-| Code | VI | BL | CY | GR | YE | OR | RD |
+| **nm** | 410 | 460 | 495 | 530 | 575 | 605 | 660 |
 
-White light is all seven at once.
+Internally each band is one bit, so a beam's colour content is an integer and
+a lock's requirement is a bitmask test. Nothing drifts, and the same inputs
+always give the same result.
 
 ### The instruments
 
-| Component | What it does |
+| Instrument | What it does |
 |---|---|
-| **Prism** | Re-emits the full spectrum as a 34° fan along its facing. Green leaves straight ahead; violet trails counter-clockwise, red clockwise. Rotating the prism aims the whole rainbow. |
-| **Lens** | Collimates. Anything entering the aperture leaves along the lens axis from the lens centre, spectrum intact. Place a lens on the bisector between two neighbouring bands and it catches exactly that pair. |
-| **Mirror** | Reflects off its bright face at an equal and opposite angle. Light striking the dark back face is absorbed. Some mirrors can be dragged inside their mount. |
-| **Filter** | Passes only the bands it is tuned to. Thirteen pass-band presets; cycle them with `Q` / `E`. |
-| **Splitter** | Sends one beam straight on and reflects a second copy, each at half intensity. |
+| **Prism** | Re-emits the full spectrum as a 34° fan along its facing. Green leaves straight ahead, violet trails counter-clockwise, red clockwise. Rotating it aims the whole rainbow. |
+| **Lens** | Collimates. Everything entering the aperture leaves along the lens axis, spectrum intact — so a lens placed between two adjacent bands of a fan catches exactly that pair. |
+| **Mirror** | Reflects off its bright face at an equal angle. Light striking the dark back face is absorbed. |
+| **Filter** | Passes only the bands it is tuned to. Retune with `Q` / `E`. |
+| **Splitter** | Sends one beam straight on and reflects a second copy. |
 
-### Absorption locks
+### Elemental locks
 
-Each lock lists a required signature. A ring of seven wavelength cells around the
-lock shows, **without relying on colour**:
+Each lock absorbs one signature and nothing else.
 
-- a bright ring — a band this lock requires
-- a filled cell — a band it is currently absorbing
-- a hollow amber pip — a required band still missing
-- a crossed cell — a band this lock refuses
+| Lock | Requires |
+|---|---|
+| Azure | Blue + Cyan |
+| Verdant | Green |
+| Solar | Yellow + Orange |
+| Violet | Violet + Blue |
+| Ember | Orange + Red |
+| Tidal | Cyan + Green + Yellow |
 
-The HUD rail repeats all of that as text, plus the plain-language reason a lock
-is not opening ("Needs Cyan. Currently absorbing Blue.", "Optical route sealed by
-a calcifying barrier."). A lock charges only while its full signature is present,
-then latches open for good.
+A lock tells you exactly where it stands: the bands it needs, the bands it is
+receiving, what is missing, and a sentence explaining why it is still dark —
+`No light reaching the aperture`, `Optical route sealed by a calcifying
+barrier`, `Signature matched — lock is open`. A lock charges only while its
+full signature is present, then latches open.
 
-### The living reef (Level 2)
+![Locks open on the first shelf](docs/screenshots/08-level1-locks-open.jpg)
 
-**Sentries** patrol the central walkway and listen. Every adjustment you make
-emits a disturbance whose radius scales with how loud it was:
+### Noise and the guardians
 
-| Action | Loudness | Carries roughly |
+Every adjustment makes a sound, and how far it carries tells you how risky it
+was:
+
+| Action | Carries |
+|---|---|
+| Selecting or inspecting | Nothing at all |
+| A fine turn | ~95 units |
+| A coarse turn (with `Shift`) | ~225 units |
+| An intake surge (`F`) | ~335 units |
+
+Sentries escalate through **dormant → patrolling → suspicious → alert →
+searching → recovering**. They investigate where the sound came from rather
+than teleporting to you, and awareness decays if you let it. Being caught is
+always the result of a chain you could see coming.
+
+![Sentries on the walkway](docs/screenshots/12-level2-sentries-noise.jpg)
+
+### Tide barriers
+
+Barriers cycle **open → warning → closing → blocked → receding** on a
+deterministic timer, with the countdown shown on the barrier itself and in the
+status bar. A blocked corridor stops light dead — the beam gets a coral cross
+where it dies, and any lock downstream says so.
+
+![A route sealed by a barrier](docs/screenshots/11-level2-tide-sealed.jpg)
+
+## The levels
+
+### Shelf 01 — The First Dispersion
+
+A quiet shelf with no hazards, built to teach. One intake, one prism, a
+collimating lens, a mirror and a filter; two locks. An interactive seven-step
+tutorial walks you through dispersion, routing, filtering and absorption
+signatures — and each step waits for you to actually do the thing before it
+moves on.
+
+**Objective:** open both locks.
+
+![The tutorial on the first shelf](docs/screenshots/05-level1-tutorial-step1.jpg)
+
+### Shelf 02 — The Silent Current
+
+A deeper shelf, and a different game. Two intakes feed two grating prisms,
+each resolving its spectrum onto a bank of collection nodes. Guardians patrol
+the walkway between them. Three tide barriers cycle across the corridors.
+
+**Main objective:** four locks — Violet, Solar, Azure, Ember.
+**Bonus objective:** the Tidal Lock, which wants Cyan + Green + Yellow at once.
+**Perfect reading:** all five.
+
+The Ember route runs through a barrier that seals on a cycle, so a
+configuration that satisfies every lock will still go dark periodically —
+you either time it or route around it. That is the level's central idea, and
+it is why it is not simply a bigger version of the first.
+
+![Campaign victory](docs/screenshots/13-campaign-victory.jpg)
+
+## Getting help
+
+Three tiers, escalating only as far as you ask:
+
+1. **Direction** — "Verdant Lock is still missing Green."
+2. **Reasoning** — why it is missing, and which part of the chain to look at.
+3. **The answer** — the exact component, the exact adjustment, with the
+   component ringed on screen.
+
+Hints are computed from the live puzzle and from the same authored solution
+the test suite uses to prove each level completable, so a hint cannot tell you
+something the simulation disagrees with.
+
+![A tier-three hint](docs/screenshots/07-level1-hint-tier3.jpg)
+
+## Controls
+
+| Action | Mouse | Keyboard |
 |---|---|---|
-| Inspect / select | silent | — |
-| Fine adjustment | low (0.22) | 95 units |
-| Coarse adjustment (hold `Shift`) | medium (0.52) | 224 units |
-| Intake surge (`F`) | high (0.78) | 335 units |
+| Select / inspect | Click a component | `Tab`, `↑` `↓`, `1`–`9` |
+| Rotate | Mouse wheel | `←` `→` (hold `Shift` for a coarse, louder turn) |
+| Move | Drag a movable component | — |
+| Retune a filter | — | `Q` / `E` |
+| Intake surge | — | `F` |
+| Undo / redo | `↶` `↷` buttons | `Z` / `X`, or `Ctrl`/`Cmd`+`Z` |
+| Hint | **Hint** button | `G` |
+| Tutorial: next | **Next** on the card | `N` |
+| Cancel selection | Click empty water | `Escape` |
+| Pause · Restart · Mute · Controls | The HUD buttons | `P` · `R` · `M` · `H` |
 
-A sentry escalates through **Dormant → Patrolling → Suspicious → Alert →
-Searching → Recovering**, showing its awareness arc the whole way, and only
-captures you at full suspicion. Quiet work far from the walkway is always safe.
+Full table, including accessibility notes: **[docs/CONTROLS.md](docs/CONTROLS.md)**
 
-**Calcifying tide barriers** run a fixed, readable cycle — **Open → Warning →
-Closing → Blocked → Receding** — with a countdown in the HUD. When a barrier
-seals, light stops at it immediately and the locks behind it say so. Level 2 is
-designed so that at least one otherwise-valid route is interrupted on the cycle,
-and there is a second way through.
+## Running it
 
-### Controls
+Requires Node 18 or newer.
 
-Every action has a mouse alternative.
+```bash
+npm install
+npm run dev
+```
 
-| Action | Input |
+Then open the URL Vite prints (usually `http://localhost:5173`).
+
+### Production build
+
+```bash
+npm run build     # → dist/
+npm run preview   # serve the built bundle locally
+```
+
+The build is a static bundle — 154 kB of JavaScript, 18 kB of CSS and a 2 kB
+HTML shell, **about 54 kB gzipped in total** — with no backend and nothing
+fetched at runtime.
+
+### Tests
+
+```bash
+npm test
+```
+
+**208 tests across 8 files, all passing.** They run headlessly against the
+simulation — no browser needed — and the same suite runs on Ubuntu with Node
+22 on every push. Full breakdown, including the bugs the tests caught:
+**[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**
+
+## Architecture
+
+```
+src/
+  core/      shell, fixed-step loop, math, seeded RNG
+  optics/    spectrum model, components, ray tracer, lock validation
+  world/     level state, tutorial engine, hints, history, sentries, noise, tides
+  render/    canvas layers — background, beams, instruments, locks, creatures
+  ui/        HUD, menus, overlays, tutorial card
+  input/     events → named intents
+  levels/    level data (geometry, solutions, tutorial steps)
+```
+
+Two rules hold the design together: **the simulation never reads the
+renderer** (so it runs headlessly, and the drawn beam is necessarily the
+simulated one), and **optics are integer arithmetic** (so nothing drifts and
+tests can assert exact band sets). Rendering is on `requestAnimationFrame`;
+simulation is on a fixed `1/60` accumulator, so gameplay timing does not vary
+with frame rate.
+
+Details: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
+
+## Built with
+
+- **HTML5 Canvas 2D** — all art drawn procedurally in code; no image assets
+- **Web Audio API** — the entire soundscape synthesised at runtime; no audio files
+- **JavaScript ES Modules** — no framework
+- **[Vite](https://vite.dev)** 8 — dev server and bundler
+- **[Vitest](https://vitest.dev)** 5 — test runner
+
+Zero runtime dependencies. `npm audit`: 0 vulnerabilities.
+
+## Accessibility
+
+- Every action has both a mouse and a keyboard path; focus rings throughout.
+- **No critical information is carried by colour alone** — bands are labelled
+  (`VI BL CY GR YE OR RD`), lock states are written in words, and the beam
+  direction chevrons are shapes, not hues.
+- Reduced motion follows your system preference and can be toggled in-game.
+- Independent master / ambience / effects volumes, and immediate mute.
+- Status and tutorial text is announced through a polite live region.
+
+## Browser support
+
+Honestly scoped: **Chromium on Windows 11 is the only browser this has
+actually been run in**, along with the automated suite on Ubuntu. Firefox,
+Safari and Edge are expected to work — the code uses only baseline Canvas 2D
+and Web Audio — but have not been tested. Seven viewports from 1920 × 1080
+down to 390 × 844 were measured for overflow and layout collisions.
+
+The game is built for mouse and keyboard; touch input is not implemented, and
+narrow or portrait windows get a dismissible advisory rather than a pretend
+mobile layout.
+
+Including what was *not* verified: **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)**
+
+## Deployment
+
+Pushing to `main` runs the test suite, builds, and — only if the tests pass —
+publishes `dist/` to GitHub Pages via `.github/workflows/deploy.yml`. A failing
+test blocks the release rather than reaching the live site.
+
+Live at **[reena32.github.io/coral-spectroscope](https://reena32.github.io/coral-spectroscope/)**.
+
+## Screenshots
+
+All images in [`docs/screenshots/`](docs/screenshots/) are captures of the
+current build.
+
+| | |
 |---|---|
-| Select / inspect | Click a component · `Tab` or `↑ ↓` to cycle · `1`–`9` by index |
-| Rotate | Mouse wheel · `←` `→` (hold `Shift` for a coarse, louder turn) |
-| Move | Drag a movable component inside its mount |
-| Retune a filter | `Q` / `E` |
-| Intake surge | `F` |
-| Confirm / report | `Space` or `Enter` |
-| Cancel selection | `Escape` |
-| Pause | `P` or the HUD button |
-| Restart level | `R` or the HUD button |
-| Mute audio | `M` or the HUD button |
-| Controls sheet | `H` or the HUD button |
+| ![Main menu](docs/screenshots/01-main-menu.jpg) **Main menu** | ![Level select](docs/screenshots/02-level-select.jpg) **Reef shelves** |
+| ![Inspector](docs/screenshots/06-level1-prism-inspector.jpg) **Component inspection** | ![Victory](docs/screenshots/09-level1-victory.jpg) **Shelf restored** |
+| ![Defeat](docs/screenshots/14-defeat.jpg) **Caught** | ![Controls](docs/screenshots/16-controls.jpg) **Controls** |
 
-### Accessibility
+## Changelog
 
-- Volume sliders for master, ambience and effects, plus a mute switch, in
-  **Audio** on the main menu and on `M` in game.
-- Reduced motion (follows `prefers-reduced-motion`, and can be toggled) calms
-  particles, parallax and camera shake.
-- No critical information is carried by colour alone: locks have distinct
-  silhouettes, glyphs and text labels; sentry states have distinct glyph shapes;
-  band codes are written out.
-- Full keyboard navigation, and an `aria-live` region that announces level
-  changes, lock events and state changes.
+**[docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md)** — the current release is
+v1.1.0, a refurbishment that added the interactive tutorial, the hint system,
+undo, and a full responsive layout, while leaving the optical simulation and
+both puzzles untouched.
 
----
+## Status and known limitations
 
-## The two levels
+Complete and playable end to end. Both levels can be finished, both have
+working victory and failure states, every visible button does something, and
+there are no placeholder screens or TODO markers in the build.
 
-### Level 1 — The First Dispersion
+Known limits, stated plainly:
 
-![Level 1](docs/screenshots/03-level1-start.jpg)
+- Only one browser engine has been run (see above).
+- **The audio has never been heard.** The graph builds and every cue is wired
+  to a simulation event, but the development environment has no audio output,
+  so playback was dispatched and never listened to.
+- No trustworthy frame-rate measurement — the test environment throttles
+  animation frames, so no FPS figure is claimed.
+- Touch is not supported.
+- There is no automated UI test layer; the interface was verified by hand in a
+  browser, while the simulation, tutorial, hints and history are covered by
+  the automated suite.
 
-A calm teaching shelf. One intake, one prism, one lens, one mirror, one filter,
-two locks, no hazards. It teaches the four verbs of the instrument — disperse,
-collimate, reflect, filter — and ends with the reef lighting up and coral growing
-around the open locks.
+## Credits and licence
 
-*Solution:* prism to 0°, lens to 270°, mirror to 45°, filter retuned to
-Blue + Cyan.
+Designed and built as an original work. All art is drawn procedurally on
+canvas and all audio is synthesised at runtime — there are no third-party
+assets of any kind, so there are no asset licences to honour.
 
-### Level 2 — The Silent Current
-
-![Level 2](docs/screenshots/06-level2-start.jpg)
-
-A deeper shelf: two intakes, two grating prisms, six collection nodes, five locks
-(one a bonus), three tide gates and two patrolling sentries, with the walkway
-running between the upper and lower optical shelves. Each grating resolves its
-spectrum onto a bank of lenses, each catching a different pair of bands, so the
-puzzle is about routing rather than aiming — and about *when* you do the routing.
-
----
-
-## Project structure
-
-```
-coral-spectroscope/
-├── index.html                 entry document (canvas + UI root + live region)
-├── vite.config.js             build config (relative base, es2020)
-├── vitest.config.js           test config (node environment)
-├── src/
-│   ├── main.js                boot
-│   ├── core/
-│   │   ├── Game.js            application shell: scenes, progression, wiring
-│   │   ├── Loop.js            fixed-step accumulator + rAF rendering
-│   │   ├── MathUtils.js       geometry and ray-intersection primitives
-│   │   └── Random.js          seeded PRNG (art only, never gameplay)
-│   ├── optics/
-│   │   ├── Spectrum.js        the seven bands as a 7-bit mask
-│   │   ├── Components.js      component definitions and their interactions
-│   │   ├── Propagator.js      deterministic beam tracer
-│   │   └── LockValidator.js   signature checking and player-facing reasons
-│   ├── world/
-│   │   ├── LevelState.js      single source of truth for a level in progress
-│   │   ├── NoiseSystem.js     disturbance events and spatial falloff
-│   │   ├── Sentry.js          sentry state machine
-│   │   └── TideSystem.js      deterministic tide cycle
-│   ├── levels/
-│   │   ├── level1.js          The First Dispersion (data + authored solution)
-│   │   ├── level2.js          The Silent Current (data + two solutions)
-│   │   └── index.js
-│   ├── render/                Palette, Background, CoralArt, BeamArt,
-│   │                          ComponentArt, LockArt, SentryArt, TideArt,
-│   │                          Particles, Renderer
-│   ├── ui/                    Menu, Hud, Tutorial, Overlays, dom helpers
-│   ├── input/InputManager.js  raw events → named intents
-│   ├── audio/AudioEngine.js   procedural Web Audio soundscape
-│   └── styles/main.css
-├── tests/                     143 vitest regression tests
-└── docs/
-    ├── ARCHITECTURE.md
-    ├── TEST_REPORT.md
-    └── screenshots/
-```
-
-Further reading: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the
-simulation is put together, and [docs/TEST_REPORT.md](docs/TEST_REPORT.md) for
-what was actually tested and what was not.
-
----
-
-## Licence
-
-Source and all generated art and audio are original to this project.
+Released under the [MIT Licence](LICENSE).

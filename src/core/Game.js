@@ -86,10 +86,15 @@ export class Game {
       onRestart: () => this.restart(),
       onMute: () => this.setMuted(!audio.muted),
       onHelp: () => this.toggleHelp(),
+      onUndo: () => this._undo(),
+      onRedo: () => this._redo(),
+      onHint: () => this._hint(),
+      onHintClose: () => this.level?.clearHint(),
     });
 
     this.tutorial = new Tutorial(uiRoot, {
-      onDismiss: () => this.level?.dismissTutorial(),
+      onNext: () => this._tutorialNext(),
+      onSkip: () => this._tutorialSkip(),
     });
 
     this.overlays = new Overlays(uiRoot, {
@@ -98,6 +103,7 @@ export class Game {
       onMenu: () => this.toMenu(),
       onNext: () => this.nextLevel(),
       onHelp: () => this.toggleHelp(),
+      onReplayTutorial: () => this._replayTutorial(),
     });
 
     this._bindInput();
@@ -154,7 +160,7 @@ export class Game {
   /* ------------------------------------------------------------------ */
 
   _loadProgress() {
-    const fallback = { unlocked: 1, completed: [], campaignComplete: false };
+    const fallback = { unlocked: 1, completed: [], campaignComplete: false, bestTimes: {} };
     try {
       const raw = window.localStorage?.getItem(STORAGE_KEY);
       if (!raw) return fallback;
@@ -165,6 +171,8 @@ export class Game {
           ? data.completed.filter((id) => LEVELS.some((l) => l.id === id))
           : [],
         campaignComplete: data.campaignComplete === true,
+        bestTimes:
+          data.bestTimes && typeof data.bestTimes === 'object' ? { ...data.bestTimes } : {},
       };
     } catch {
       return fallback;
@@ -198,6 +206,7 @@ export class Game {
           music: audio.musicVolume,
           sfx: audio.sfxVolume,
           reduceMotion: this.reduceMotion,
+          tutorialsDone: this.settings.tutorialsDone ?? {},
         }),
       );
     } catch {
@@ -269,9 +278,10 @@ export class Game {
     this.renderer.loadLevel(data);
     this.renderer.resetEffects();
 
+    if (this._tutorialSeen(data.id)) this.level.suppressTutorial();
     this.hud.mount(this.level);
     this.hud.setMuted(audio.muted);
-    this.tutorial.mount();
+    this.tutorial.mount(this.level.tutorialTotal);
     this.input.enabled = true;
     this.loop.resetTiming();
 
@@ -282,17 +292,40 @@ export class Game {
     announce(`Level ${data.number}: ${data.name}. ${data.objective}.`);
   }
 
-  restart() {
+  /**
+   * Restart, asking first if the player would lose open locks. An
+   * untouched level restarts immediately — a confirmation nobody needs is
+   * just a second keypress.
+   */
+  restart(force = false) {
     if (!this.level) return;
+    const openLocks = this.level.lockSummary.allActive;
+    if (!force && openLocks > 0 && this.level.phase === Phase.PLAYING) {
+      this.input.enabled = false;
+      this.overlays.showRestartConfirm(
+        this.level,
+        () => {
+          this.overlays.hide();
+          this.restart(true);
+        },
+        () => {
+          this.overlays.hide();
+          if (this.paused) this.overlays.showPause(this.level);
+          else this.input.enabled = true;
+        },
+      );
+      return;
+    }
     this.paused = false;
     this.overlays.hide();
     this._victoryDelay = 0;
     this._defeatDelay = 0;
     this.level.reset();
+    if (this._tutorialSeen(this.level.data.id)) this.level.suppressTutorial();
     this.renderer.resetEffects();
     this.hud.mount(this.level);
     this.hud.setMuted(audio.muted);
-    this.tutorial.mount();
+    this.tutorial.mount(this.level.tutorialTotal);
     this.input.enabled = true;
     audio.setAlarm(0);
     this.loop.resetTiming();
@@ -340,6 +373,60 @@ export class Game {
   }
 
   /* ------------------------------------------------------------------ */
+  /* tutorial, hints and history                                         */
+  /* ------------------------------------------------------------------ */
+
+  _tutorialNext() {
+    if (!this.level?.tutorialActive) return;
+    this.level.acknowledgeTutorial();
+    audio.uiClick();
+  }
+
+  _tutorialSkip() {
+    if (!this.level?.tutorialActive) return;
+    this.level.skipTutorial();
+    this._markTutorialDone(this.level.data.id);
+    audio.uiBack();
+  }
+
+  _replayTutorial() {
+    if (!this.level) return;
+    this.overlays.hide();
+    this.paused = false;
+    this.input.enabled = true;
+    this.level.replayTutorial();
+    this.tutorial.mount(this.level.tutorialTotal);
+    audio.uiClick();
+    announce('Tutorial restarted from the first step');
+  }
+
+  _markTutorialDone(levelId) {
+    this.settings.tutorialsDone ??= {};
+    if (this.settings.tutorialsDone[levelId]) return;
+    this.settings.tutorialsDone[levelId] = true;
+    this._saveSettings();
+  }
+
+  _tutorialSeen(levelId) {
+    return this.settings.tutorialsDone?.[levelId] === true;
+  }
+
+  _undo() {
+    if (this.level?.undo()) audio.uiBack();
+  }
+
+  _redo() {
+    if (this.level?.redo()) audio.uiClick();
+  }
+
+  _hint() {
+    if (!this.level || this.level.phase !== Phase.PLAYING) return;
+    const hint = this.level.requestHint();
+    audio.uiClick();
+    announce(`Hint ${hint.tier}. ${hint.title}. ${hint.text}`);
+  }
+
+  /* ------------------------------------------------------------------ */
   /* input → simulation                                                  */
   /* ------------------------------------------------------------------ */
 
@@ -379,6 +466,7 @@ export class Game {
 
       dragStart: ({ id }) => {
         if (!this.level) return;
+        this.level.beginAdjustment();
         this.level.dragging = id;
         this.canvas.style.cursor = 'grabbing';
         audio.drag();
@@ -468,6 +556,11 @@ export class Game {
         this.level?.surgePulse();
       },
 
+      undo: () => this._undo(),
+      redo: () => this._redo(),
+      hint: () => this._hint(),
+      tutorialNext: () => this._tutorialNext(),
+
       blur: () => {
         if (this.level) this.level.dragging = null;
       },
@@ -519,6 +612,16 @@ export class Game {
       case 'level:defeat':
         this._onDefeat();
         break;
+      case 'tutorial:complete':
+        if (payload.reason === 'completed' && this.level) {
+          this._markTutorialDone(this.level.data.id);
+          audio.lockActivated(1);
+        }
+        break;
+      case 'history:undo':
+      case 'history:redo':
+        audio.redirect();
+        break;
       case 'toast':
         this.hud.toast(payload.text, payload.tone);
         break;
@@ -535,6 +638,11 @@ export class Game {
 
   _onVictory() {
     const data = this.level.data;
+    const time = this.level.elapsed;
+    const prevBest = this.progress.bestTimes[data.id] ?? null;
+    this._isNewBest = prevBest === null || time < prevBest;
+    this._prevBest = prevBest;
+    if (this._isNewBest) this.progress.bestTimes[data.id] = time;
     if (!this.progress.completed.includes(data.id)) this.progress.completed.push(data.id);
     this.progress.unlocked = Math.max(
       this.progress.unlocked,
@@ -578,6 +686,8 @@ export class Game {
         this.overlays.showVictory(this.level, {
           isFinal: this.levelIndex === LEVEL_COUNT - 1,
           hasNext: this.levelIndex + 1 < LEVEL_COUNT,
+          bestTime: this._prevBest,
+          isNewBest: this._isNewBest === true,
         });
       }
     }
@@ -604,10 +714,15 @@ export class Game {
     if (!level) return;
 
     this.renderer.consumeEvents(level.drainEvents(), level);
+    // An open hint points at its own target; otherwise the tutorial does.
+    const focus = level.hint?.focus
+      ? { ...level.hint.focus, tone: 'amber' }
+      : (level.tutorialStep?.focus ?? null);
     this.renderer.render(level, {
       hoverId: level.hoverId,
       hoverLockId: this.hoverLockId,
       paused: this.paused,
+      focus,
     });
     this.renderer.drawFps(this.loop.fps);
 

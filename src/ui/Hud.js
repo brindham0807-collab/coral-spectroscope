@@ -73,6 +73,30 @@ export class Hud {
     ]);
     this.muteButton = buttons.children[2];
 
+    // Undo / redo / hint sit together: all three are "help me" controls.
+    const undoBtn = button('↶', () => this.cb.onUndo?.(), {
+      class: 'hud-btn',
+      variant: 'ghost',
+      ariaLabel: 'Undo last adjustment (Z)',
+      title: 'Undo — Z',
+    });
+    const redoBtn = button('↷', () => this.cb.onRedo?.(), {
+      class: 'hud-btn',
+      variant: 'ghost',
+      ariaLabel: 'Redo adjustment (X)',
+      title: 'Redo — X',
+    });
+    const hintBtn = button('Hint', () => this.cb.onHint?.(), {
+      class: 'hud-btn is-wide',
+      variant: 'ghost',
+      ariaLabel: 'Ask for a hint (G)',
+      title: 'Hint — G',
+    });
+    const assist = el('div', { class: 'hud-assist' }, [undoBtn, redoBtn, hintBtn]);
+    this.undoButton = undoBtn;
+    this.redoButton = redoBtn;
+    this.hintButton = hintBtn;
+
     const top = el('div', { class: 'hud-top' }, [objective, buttons]);
 
     // --- lock roster ------------------------------------------------
@@ -114,10 +138,42 @@ export class Hud {
     }
     strip.appendChild(this._buildStatusCard('progress', 'Restoration'));
 
+    // --- hint panel ---------------------------------------------------
+    const hintPanel = el('div', { class: 'cs-panel hint-panel', role: 'status' }, [
+      el('div', { class: 'hp-head' }, [
+        el('span', { class: 'hp-tier', text: 'Hint' }),
+        button('✕', () => this.cb.onHintClose?.(), {
+          class: 'hp-close',
+          variant: 'ghost',
+          ariaLabel: 'Dismiss hint',
+          title: 'Dismiss',
+        }),
+      ]),
+      el('div', { class: 'hp-title', text: '' }),
+      el('div', { class: 'hp-text', text: '' }),
+      el('div', { class: 'hp-more', text: '' }),
+    ]);
+    hintPanel.style.display = 'none';
+    this.hintPanel = {
+      node: hintPanel,
+      tier: hintPanel.querySelector('.hp-tier'),
+      title: hintPanel.querySelector('.hp-title'),
+      text: hintPanel.querySelector('.hp-text'),
+      more: hintPanel.querySelector('.hp-more'),
+    };
+
     const toastStack = el('div', { class: 'toast-stack' });
     this.toastStack = toastStack;
 
-    this.node = el('div', {}, [top, rail, inspector, strip, toastStack]);
+    // The hint sits directly above the inspector in one bottom-left column,
+    // so an open hint can never cover the component it is talking about.
+    const leftStack = el('div', { class: 'left-stack' }, [hintPanel, inspector]);
+
+    // Toasts stack directly above the status cards in one bottom-centre
+    // column, so a burst of tide messages can never cover the readouts.
+    const bottomCenter = el('div', { class: 'bottom-center' }, [toastStack, strip]);
+
+    this.node = el('div', {}, [top, assist, rail, leftStack, bottomCenter]);
     this.root.appendChild(this.node);
   }
 
@@ -218,6 +274,31 @@ export class Hud {
     this._updateLocks(level);
     this._updateInspector(level);
     this._updateStatus(level);
+    this._updateAssist(level);
+  }
+
+  _updateAssist(level) {
+    const u = !level.canUndo;
+    if (this.undoButton.disabled !== u) this.undoButton.disabled = u;
+    const r = !level.canRedo;
+    if (this.redoButton.disabled !== r) this.redoButton.disabled = r;
+
+    const hint = level.hint;
+    const p = this.hintPanel;
+    if (!hint) {
+      if (p.node.style.display !== 'none') p.node.style.display = 'none';
+      p._shown = null;
+      return;
+    }
+    if (p.node.style.display !== 'block') p.node.style.display = 'block';
+    const key = `${hint.tier}|${hint.title}|${hint.text}`;
+    if (p._shown === key) return;
+    p._shown = key;
+    p.tier.textContent = `Hint ${hint.tier} of ${level.maxHintTier}`;
+    p.title.textContent = hint.title;
+    p.text.textContent = hint.text;
+    p.more.textContent =
+      hint.tier < level.maxHintTier ? 'Press Hint again for more detail.' : 'This is the full answer.';
   }
 
   _updateLocks(level) {
@@ -365,7 +446,8 @@ export class Hud {
     if (cards.progress) {
       const s = level.lockSummary;
       const c = cards.progress;
-      const label = `${s.active} / ${s.total} locks · ${formatTime(level.elapsed)}`;
+      const bonus = s.bonusTotal > 0 ? ` (+${s.bonusActive}/${s.bonusTotal} bonus)` : '';
+      const label = `${s.active} / ${s.total}${bonus} · ${formatTime(level.elapsed)}`;
       if (c.value.textContent !== label) c.value.textContent = label;
       c.value.className = 'sc-value ' + (s.active === s.total ? 'v-calm' : 'v-info');
       c.bar.style.width = `${Math.round((s.active / Math.max(1, s.total)) * 100)}%`;

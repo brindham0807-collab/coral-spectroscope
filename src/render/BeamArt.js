@@ -110,6 +110,33 @@ export function drawBeams(ctx, segments, time, opts = {}) {
     ctx.lineCap = 'round';
   }
 
+  // ---- pass 5b: direction chevrons ---------------------------------------
+  // The travelling pulses above show flow, but they stop under reduced
+  // motion and they read poorly on short runs. A static chevron at the
+  // midpoint states the direction without relying on animation or colour.
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const s of segments) {
+    const dx = s.x2 - s.x1;
+    const dy = s.y2 - s.y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 70) continue;
+    const ux = dx / len;
+    const uy = dy / len;
+    const mx = s.x1 + ux * len * 0.5;
+    const my = s.y1 + uy * len * 0.5;
+    const size = 5 + Math.min(3, maskSize(s.mask) * 0.4);
+    const c = maskColor(s.mask);
+
+    ctx.strokeStyle = rgbaString(c, Math.min(1, 0.5 + s.intensity * 0.5));
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(mx - ux * size + uy * size * 0.85, my - uy * size - ux * size * 0.85);
+    ctx.lineTo(mx + ux * size * 0.7, my + uy * size * 0.7);
+    ctx.lineTo(mx - ux * size - uy * size * 0.85, my - uy * size + ux * size * 0.85);
+    ctx.stroke();
+  }
+
   // ---- pass 6: terminal flares ------------------------------------------
   for (const s of segments) {
     if (s.endsIn === HitKind.BOUNDS) continue;
@@ -135,6 +162,20 @@ export function drawBeams(ctx, segments, time, opts = {}) {
         ctx.lineTo(s.x2 + Math.cos(a) * r * 1.3, s.y2 + Math.sin(a) * r * 1.3);
         ctx.stroke();
       }
+    }
+
+    // A beam stopped by a calcifying barrier gets an explicit cross, so
+    // "this route is sealed" is not left to be inferred from a scatter.
+    if (s.endsIn === HitKind.BARRIER) {
+      const k = 7;
+      ctx.strokeStyle = rgba(PALETTE.coral, 0.95);
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(s.x2 - k, s.y2 - k);
+      ctx.lineTo(s.x2 + k, s.y2 + k);
+      ctx.moveTo(s.x2 + k, s.y2 - k);
+      ctx.lineTo(s.x2 - k, s.y2 + k);
+      ctx.stroke();
     }
   }
 

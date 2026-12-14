@@ -195,6 +195,7 @@ export class InputManager {
       'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
       'Space', 'Enter', 'Escape', 'Tab',
       'KeyR', 'KeyP', 'KeyM', 'KeyQ', 'KeyE', 'KeyF', 'KeyH',
+      'KeyZ', 'KeyX', 'KeyG', 'KeyN',
       'BracketLeft', 'BracketRight',
       'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9',
     ]);
@@ -207,6 +208,18 @@ export class InputManager {
       if (code === 'Escape') this._fire('cancel', {});
       return;
     }
+
+    // Undo / redo also answer to the platform shortcut, so the habit works.
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && code === 'KeyZ') {
+      if (!repeat) this._fire(e.shiftKey ? 'redo' : 'undo', {});
+      return;
+    }
+    if (mod && code === 'KeyY') {
+      if (!repeat) this._fire('redo', {});
+      return;
+    }
+    if (mod) return; // leave every other browser shortcut alone
 
     switch (code) {
       case 'ArrowLeft':
@@ -251,6 +264,18 @@ export class InputManager {
         break;
       case 'KeyH':
         if (!repeat) this._fire('help', {});
+        break;
+      case 'KeyZ':
+        if (!repeat) this._fire('undo', {});
+        break;
+      case 'KeyX':
+        if (!repeat) this._fire('redo', {});
+        break;
+      case 'KeyG':
+        if (!repeat) this._fire('hint', {});
+        break;
+      case 'KeyN':
+        if (!repeat) this._fire('tutorialNext', {});
         break;
       default:
         if (/^Digit[1-9]$/.test(code)) {

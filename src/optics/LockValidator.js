@@ -58,6 +58,8 @@ export function createLock(spec, index) {
     minIntensity: spec.minIntensity ?? 0.16,
     optional: spec.optional === true,
     note: spec.note ?? '',
+    /** Ordered supply chain, used by the hint system to name components. */
+    feeds: spec.feeds ?? [],
 
     // runtime
     receivedMask: MASK_NONE,
