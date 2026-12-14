@@ -12,6 +12,9 @@ while calcifying tide barriers periodically seal your optical routes.
 Two complete levels, built with HTML5 Canvas 2D, ES modules and the Web Audio
 API. No game engine, no art assets, no runtime dependencies.
 
+**[Play it in your browser](https://reena32.github.io/coral-spectroscope/)** —
+deployed from `main` on every push, no install required.
+
 ![Main menu](docs/screenshots/01-main-menu.jpg)
 
 ---
