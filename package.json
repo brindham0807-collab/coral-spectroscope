@@ -1,0 +1,25 @@
+{
+  "name": "coral-spectroscope",
+  "version": "1.0.0",
+  "description": "A 2D optical dispersion physics puzzle game set in bioluminescent reef shelves.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "game",
+    "puzzle",
+    "optics",
+    "canvas",
+    "html5"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
