@@ -376,8 +376,6 @@ export class LevelState {
     const loudness = coarse ? def.coarseNoise : def.adjustNoise;
     this._disturb(c.x, c.y, loudness, `rotate:${c.id}`);
     this._emit('component:rotate', { id: c.id, coarse, rotation: c.rotation });
-    this.markBeat('rotated');
-    this.markBeat(`rotated-${c.kind}`);
     return true;
   }
 
@@ -410,8 +408,6 @@ export class LevelState {
     this.adjustments++;
     this._disturb(c.x, c.y, coarse ? c.def.coarseNoise : c.def.adjustNoise, `move:${c.id}`);
     this._emit('component:move', { id: c.id, coarse });
-    this.markBeat('moved');
-    this.markBeat(`moved-${c.kind}`);
   }
 
   /** Cycle a filter's pass-band. */
@@ -426,8 +422,6 @@ export class LevelState {
     this.adjustments++;
     this._disturb(c.x, c.y, c.def.adjustNoise, `retune:${c.id}`);
     this._emit('component:retune', { id: c.id, preset: FILTER_PRESETS[next].label });
-    this.markBeat('retuned');
-    this.markBeat(`retuned-${c.kind}`);
     return true;
   }
 
@@ -600,12 +594,6 @@ export class LevelState {
   /* ------------------------------------------------------------------ */
   /* interactive tutorial                                                */
   /* ------------------------------------------------------------------ */
-
-  /** Backwards-compatible marker, still used by a few call sites. */
-  markBeat(name) {
-    this._beats ??= new Set();
-    this._beats.add(name);
-  }
 
   get tutorialStep() {
     return this.tutorialEnabled ? this.tutorial.current : null;
