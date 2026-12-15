@@ -314,4 +314,4 @@ Designed and built as an original work. All art is drawn procedurally on
 canvas and all audio is synthesised at runtime — there are no third-party
 assets of any kind, so there are no asset licences to honour.
 
-Released under the [MIT Licence](LICENSE).
+Created by **Reena K**. Released under the [MIT Licence](LICENSE).
