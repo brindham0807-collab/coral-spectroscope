@@ -8,7 +8,9 @@ calcifying barriers seal your routes behind you.**
 
 [![Play](https://img.shields.io/badge/▶_Play-reena32.github.io-4fe3d0?style=for-the-badge)](https://reena32.github.io/coral-spectroscope/)
 
-[![Tests](https://img.shields.io/badge/tests-208_passing-4ce36e)](docs/TEST_REPORT.md)
+[![Player guide](https://img.shields.io/badge/📖_Player_guide-26_page_PDF-ffc46b)](docs/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf)
+
+[![Tests](https://img.shields.io/badge/tests-253_passing-4ce36e)](docs/TEST_REPORT.md)
 [![Build](https://github.com/reena32/coral-spectroscope/actions/workflows/deploy.yml/badge.svg)](https://github.com/reena32/coral-spectroscope/actions/workflows/deploy.yml)
 [![Dependencies](https://img.shields.io/badge/runtime_deps-0-4fe3d0)](package.json)
 [![Licence](https://img.shields.io/badge/licence-MIT-9b8cff)](LICENSE)
@@ -73,7 +75,7 @@ Each lock absorbs one signature and nothing else.
 | Solar | Yellow + Orange |
 | Violet | Violet + Blue |
 | Ember | Orange + Red |
-| Tidal | Cyan + Green + Yellow |
+| Tidal | Cyan + Green |
 
 A lock tells you exactly where it stands: the bands it needs, the bands it is
 receiving, what is missing, and a sentence explaining why it is still dark —
@@ -92,7 +94,7 @@ was:
 |---|---|
 | Selecting or inspecting | Nothing at all |
 | A fine turn | ~95 units |
-| A coarse turn (with `Shift`) | ~225 units |
+| A coarse turn (with `Shift`) | ~224 units |
 | An intake surge (`F`) | ~335 units |
 
 Sentries escalate through **dormant → patrolling → suspicious → alert →
@@ -132,7 +134,7 @@ each resolving its spectrum onto a bank of collection nodes. Guardians patrol
 the walkway between them. Three tide barriers cycle across the corridors.
 
 **Main objective:** four locks — Violet, Solar, Azure, Ember.
-**Bonus objective:** the Tidal Lock, which wants Cyan + Green + Yellow at once.
+**Bonus objective:** the Tidal Lock, which wants Cyan + Green together.
 **Perfect reading:** all five.
 
 The Ember route runs through a barrier that seals on a cycle, so a
@@ -141,6 +143,68 @@ you either time it or route around it. That is the level's central idea, and
 it is why it is not simply a bigger version of the first.
 
 ![Campaign victory](docs/screenshots/13-campaign-victory.jpg)
+
+## Player guide
+
+**[📖 Download the Complete Player Guide (PDF, 26 pages)](docs/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf)**
+· [Read it on the web](https://reena32.github.io/coral-spectroscope/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf)
+· [Markdown source](docs/player-guide/PLAYER-GUIDE.md)
+
+A complete illustrated manual that teaches the instrument from nothing: the
+seven bands, every optical component, how to read a lock, both walkthroughs
+start to finish, the sentry and tide references, and a troubleshooting
+section. It is also built into the game — **How to Play** on the main menu
+opens the same material in a page, with the PDF a click away.
+
+Every walkthrough in it was executed against the game's own simulation rather
+than worked out on paper, and [`tests/walkthrough.test.js`](tests/walkthrough.test.js)
+replays both of them on every CI run, so the published solutions cannot drift
+away from the game.
+
+| Section | What it covers |
+|---|---|
+| 1–2 | The objective, and the seven wavelength bands |
+| 3 | Prism, lens, mirror, filter and splitter — each with its failure modes |
+| 4 | Every working control, mouse and keyboard |
+| 5 | Reading a lock: required, received, missing, and why it is not opening |
+| 6 | **Shelf 01 walkthrough** — four adjustments, start to victory |
+| 7 | **Shelf 02 walkthrough** — eight adjustments, all five locks including the bonus |
+| 8 | Sentry survival: what makes noise, how far it carries, how to stay unheard |
+| 9 | Tide barriers: measured cycle times for all three gates |
+| 10–12 | Tips, troubleshooting, and completion |
+
+### Quick solutions
+
+<details>
+<summary><strong>Shelf 01 — The First Dispersion</strong> (spoilers)</summary>
+
+1. **Primary Dispersion Prism** 35° → **0°** — `←` × 7
+2. **Collimating Lens** 320° → **270°** — `←` × 10
+3. **Nacre Mirror** 70° → **45°** — `←` × 5
+4. **Calcite Absorption Filter** Green → **Blue + Cyan** — `E` × 4
+
+Verified: victory 1.2 s after the last adjustment, 26 adjustments, no loud actions.
+
+</details>
+
+<details>
+<summary><strong>Shelf 02 — The Silent Current</strong> (spoilers)</summary>
+
+1. **Upper Grating Prism** 25° → **0°** — `←` × 5
+2. **Node A · Short-band Lens** 40° → **350°** — `←` × 10
+3. **Node B · Mid-band Lens** 325° → **10°** — `→` × 9
+4. **Node C · Warm-band Lens** 30° → **355°** — `←` × 7
+5. **Lower Grating Prism** 340° → **0°** — `→` × 4
+6. **Node D · Cold-pair Lens** 35° → **355°** — `←` × 8
+7. **Node E · Long-band Lens** 60° → **10°** — `←` × 10
+8. **Ember Approach Filter** Cold half → **Orange + Red** — `Q` × 1
+
+Verified: all five locks including the bonus Tidal Lock, 54 adjustments, no
+loud actions, zero sentry awareness at human pacing. Use only fine
+adjustments — never hold `Shift` — and no sentry can hear you anywhere on
+the shelf.
+
+</details>
 
 ## Getting help
 
@@ -202,7 +266,7 @@ fetched at runtime.
 npm test
 ```
 
-**208 tests across 8 files, all passing.** They run headlessly against the
+**253 tests across 10 files, all passing.** They run headlessly against the
 simulation — no browser needed — and the same suite runs on Ubuntu with Node
 22 on every push. Full breakdown, including the bugs the tests caught:
 **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**
@@ -281,13 +345,16 @@ current build.
 | ![Main menu](docs/screenshots/01-main-menu.jpg) **Main menu** | ![Level select](docs/screenshots/02-level-select.jpg) **Reef shelves** |
 | ![Inspector](docs/screenshots/06-level1-prism-inspector.jpg) **Component inspection** | ![Victory](docs/screenshots/09-level1-victory.jpg) **Shelf restored** |
 | ![Defeat](docs/screenshots/14-defeat.jpg) **Caught** | ![Controls](docs/screenshots/16-controls.jpg) **Controls** |
+| ![Player guide](docs/screenshots/18-guide-page.jpg) **How to Play** | ![Guide PDF](docs/screenshots/19-guide-pdf-cover.jpg) **The PDF manual** |
 
 ## Changelog
 
 **[docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md)** — the current release is
-v1.1.0, a refurbishment that added the interactive tutorial, the hint system,
-undo, and a full responsive layout, while leaving the optical simulation and
-both puzzles untouched.
+v1.2.0, which adds the 26-page Complete Player Guide, the in-game **How to
+Play** page, and automated checks that hold the published walkthroughs to what
+the simulation actually does. v1.1.0 added the interactive tutorial, the hint
+system, undo and the responsive layout. The optical simulation and both
+puzzles are unchanged since v1.0.0.
 
 ## Status and known limitations
 

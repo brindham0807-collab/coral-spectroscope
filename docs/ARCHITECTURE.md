@@ -186,6 +186,39 @@ Two `localStorage` keys, both tolerant of absent or corrupt data:
 - `coral-spectroscope/settings/v1` — volumes, mute, reduced motion, which
   tutorials have been seen
 
+## The player guide
+
+The guide is one PDF, committed once at
+`docs/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf`, built from
+`docs/player-guide/PLAYER-GUIDE.md` by `scripts/build-player-guide.py`
+(reportlab; `npm run guide`). The markdown is the editable source and uses a
+small restricted subset — headings, lists, tables, images with captions,
+`> [!NOTE|TIP|WARNING]` callouts, and two diagram placeholders the builder
+draws as vector flowables.
+
+It is published to the site by a Vite plugin in `vite.config.js` rather than
+by a second copy under `public/`:
+
+- `configureServer` serves the file during development;
+- `generateBundle` emits it into the bundle at `player-guide/<file>.pdf`.
+
+So there is exactly one copy in git, and the deployed site cannot drift from
+the repository. `src/ui/guideLink.js` resolves that path against
+`document.baseURI`, which keeps the link correct under Vite's `base: './'`
+whether the game is served from a domain root, a project subpath such as
+GitHub Pages, or the dev server.
+
+`Menu._guide()` renders the in-game **How to Play** page from the same
+material, as collapsible `<details>` sections with Read-online and
+Download-PDF anchors styled as buttons.
+
+Mounting any menu sets `body.is-menu`, which stands the small-window advisory
+down: that advisory is about playing the puzzle, which needs width for the
+stage, lock roster and inspector at once, while the menus are ordinary
+reading. `Menu.destroy()` clears the flag, and because `mount()` calls
+`destroy()` first and re-adds it, the flag only truly clears when the menu is
+left for the stage.
+
 ## Responsive strategy
 
 The canvas letterboxes itself, so the breakpoints are only about the DOM panels

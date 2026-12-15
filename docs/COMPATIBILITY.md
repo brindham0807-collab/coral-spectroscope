@@ -9,8 +9,8 @@ alone unless it says so.
 | Environment | Result |
 |---|---|
 | Chromium (the Claude desktop app's browser pane), Windows 11 | Both levels played to victory and to defeat; all menus, overlays and controls exercised; console clean |
-| Node 22 / Ubuntu (GitHub Actions) | 208 automated tests pass on every push |
-| Node 22 / Windows 11 (local) | 208 automated tests pass; production build succeeds |
+| Node 22 / Ubuntu (GitHub Actions) | 253 automated tests pass on every push |
+| Node 22 / Windows 11 (local) | 253 automated tests pass; production build succeeds |
 | Vite dev server (`npm run dev`) | Verified |
 | Production bundle (`npm run build` + the deployed static files) | Verified — the deployed asset bytes match the local build |
 

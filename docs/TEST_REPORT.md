@@ -9,7 +9,7 @@ npm test
 
 ## Result
 
-**208 tests across 8 files. All pass. None skipped.**
+**253 tests across 10 files. All pass. None skipped.**
 
 | File | Tests | Covers |
 |---|---:|---|
@@ -20,7 +20,36 @@ npm test
 | `tests/tide.test.js` | 23 | All five barrier phases, warning timing, beam interruption, determinism, restart |
 | `tests/locks.test.js` | 22 | Required signatures, missing bands, charge and latch, rejection, explanations |
 | `tests/hints.test.js` | 18 | The three hint tiers, contextual accuracy, agreement with the authored solution |
+| `tests/guide.test.js` | 30 | The published guide against the implementation: PDF present and valid, every documented adjustment matches the executed walkthrough, noise distances, filter presets, bound keys, all links resolve |
 | `tests/history.test.js` | 18 | Undo and redo, snapshot integrity, depth limit, what undo deliberately does *not* rewind |
+| `tests/walkthrough.test.js` | 15 | Both published walkthroughs replayed to victory, exact orientations, adjustment counts, sentry silence, tide timings, a reachable defeat |
+
+## The player guide is tested, not just written
+
+The guide publishes exact numbers — orientations, key counts, noise
+distances, tide periods — so it is held to the same standard as the code.
+
+`tests/walkthrough.test.js` holds both walkthroughs as literal lists of player
+actions and replays them through the real simulation: select, rotate, retune,
+step the clock. It asserts the levels actually reach victory, that the
+instruments end at the orientations the guide prints, that the adjustment
+counts the guide quotes are right, and that following the guide generates no
+sound a sentry can hear. The same file measures the tide periods and the
+noise radii the guide states, and drives a deliberate capture to confirm the
+failure it warns about is real.
+
+`tests/guide.test.js` then checks that the published text still says what that
+test executes. It rebuilds the step phrases from the executed action lists and
+requires the README and the in-game guide page to contain exactly those; it
+rejects a filter preset name that does not exist, a key that nothing binds,
+and any local link that does not resolve. If someone edits a walkthrough in
+the documentation without changing the solution, these fail.
+
+`scripts/verify-player-guide.py` (`npm run guide:verify`) inspects the built
+PDF itself: that it opens, that every page renders, that no text is clipped by
+the page edge, that there are no blank pages, that every font is embedded,
+that each screenshot it references exists, and that every contents entry
+points at a page that really contains that heading.
 
 ## The strongest tests
 

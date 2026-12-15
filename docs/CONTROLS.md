@@ -75,3 +75,10 @@ happens immediately.
 - Master, ambience and effects volumes are independent, and mute is immediate.
 - Tutorial and status text is announced to screen readers through a polite
   live region.
+
+## The full manual
+
+The complete illustrated guide — every instrument, both walkthroughs, the
+sentry and tide references — is
+[`docs/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf`](player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf),
+and the same material is in the game under **How to Play** on the main menu.

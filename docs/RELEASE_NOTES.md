@@ -1,5 +1,54 @@
 # Release notes
 
+## v1.2.0 — The Manual (2026-12-15)
+
+A documentation release. No gameplay, optics, level geometry or balance
+changed; the simulation is untouched.
+
+### The Complete Player Guide
+
+A 26-page illustrated PDF manual —
+[`docs/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf`](player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf) —
+built from [`PLAYER-GUIDE.md`](player-guide/PLAYER-GUIDE.md) by
+`scripts/build-player-guide.py`. Twelve sections: the objective, the seven
+bands, every instrument, controls, reading a lock, both full walkthroughs,
+sentry survival, tide strategy, tips, troubleshooting and completion. Dark
+reef styling, a drawn cover, a two-pass table of contents, running page
+numbers, callout boxes, quick-reference tables, a spectral diagram and a tide
+timeline drawn from the real phase durations, and nine screenshots of the
+current build.
+
+**Both walkthroughs were executed, not reasoned about.** They are held in
+`tests/walkthrough.test.js` as literal action lists and replayed through the
+simulation on every test run.
+
+### How to Play, in the game
+
+A new main-menu screen presents the same material as collapsible sections,
+with **Read online** and **Download PDF** buttons. The PDF is committed once
+and published by a small Vite plugin that serves it in development and emits
+it into the bundle at build time, so the site and the repository cannot drift
+apart.
+
+The small-window advisory no longer covers the menus. It is about playing the
+puzzle, which needs width; the guide is ordinary reading and now works down to
+a 375 px viewport.
+
+### Corrections
+
+The README described the bonus Tidal Lock as needing Cyan + Green + Yellow.
+The level data asks for **Cyan + Green**. The documentation was wrong, not the
+game. A coarse-turn noise radius printed as ~225 units is **224**.
+
+### Tests
+
+208 → **253**, in ten files. `tests/walkthrough.test.js` (15) proves both
+published solutions finish the levels and measures the figures the guide
+quotes; `tests/guide.test.js` (30) checks the published text still matches
+what that test executes. `npm run guide:verify` inspects the built PDF.
+
+---
+
 ## v1.1.0 — The Understandable Reef (2026-12-15)
 
 A refurbishment release. The optical simulation, the level geometry and both
