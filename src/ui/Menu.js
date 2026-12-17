@@ -7,7 +7,7 @@
  * entry and discarded on exit, so listeners never stack up.
  */
 
-import { el, clear, button } from './dom.js';
+import { el, clear, button, formatTime } from './dom.js';
 import { LEVELS } from '../levels/index.js';
 import { controlsTable } from './Overlays.js';
 import { BANDS } from '../optics/Spectrum.js';
@@ -149,6 +149,7 @@ export class Menu {
     const tiles = LEVELS.map((lv, i) => {
       const unlocked = i < this.progress.unlocked;
       const done = this.progress.completed.includes(lv.id);
+      const best = this.progress.bestTimes?.[lv.id] ?? null;
       const tile = el(
         'button',
         {
@@ -156,7 +157,9 @@ export class Menu {
           type: 'button',
           disabled: !unlocked,
           'aria-label': unlocked
-            ? `Play level ${lv.number}: ${lv.name}`
+            ? `Play level ${lv.number}: ${lv.name}` +
+              (done ? ' — restored' : '') +
+              (best != null ? `, best time ${formatTime(best)}` : '')
             : `Level ${lv.number} locked — complete the previous shelf first`,
           onClick: () => {
             if (!unlocked) return;
@@ -169,7 +172,18 @@ export class Menu {
           el('div', { class: 'lt-no', text: `Shelf ${String(lv.number).padStart(2, '0')}` }),
           el('div', { class: 'lt-name', text: lv.name }),
           el('div', { class: 'lt-desc', text: lv.blurb }),
-          done ? el('div', { class: 'lt-done', text: '✓ Restored' }) : null,
+          done
+            ? el('div', { class: 'lt-done' }, [
+                el('span', { text: '✓ Restored' }),
+                best != null
+                  ? el('span', {
+                      class: 'lt-best',
+                      text: `Best ${formatTime(best)}`,
+                      title: `Your fastest restoration of this shelf: ${formatTime(best)}`,
+                    })
+                  : null,
+              ])
+            : null,
           unlocked ? null : el('div', { class: 'lt-lock', text: '🔒 Complete Shelf 01 to unlock' }),
         ],
       );

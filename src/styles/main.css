@@ -1587,3 +1587,19 @@ kbd {
 body.is-menu .viewport-notice {
   display: none !important;
 }
+
+/* A completed shelf shows the fastest restoration beside the tick. The
+   figure is also in the tile's accessible name, so it is not carried by
+   layout alone. */
+.lt-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.lt-best {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82em;
+  color: var(--text-dim, #8fb3cc);
+}
