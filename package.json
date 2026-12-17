@@ -20,6 +20,9 @@
     "html5"
   ],
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
   "author": "Reena K",
   "devDependencies": {
     "vite": "^8.4.3",
