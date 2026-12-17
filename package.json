@@ -10,6 +10,8 @@
     "guide:verify": "python scripts/verify-player-guide.py",
     "preview": "vite preview",
     "test": "vitest run",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "test:watch": "vitest"
   },
   "keywords": [
@@ -25,6 +27,9 @@
   },
   "author": "Reena K",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }
