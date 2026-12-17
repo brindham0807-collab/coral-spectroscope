@@ -22,22 +22,22 @@ import {
 
 /** Lock lifecycle states. */
 export const LockState = Object.freeze({
-  DORMANT: 'dormant',     // receiving nothing
-  PARTIAL: 'partial',     // receiving light, signature incomplete
-  REJECTED: 'rejected',   // receiving a wavelength it refuses
-  CHARGING: 'charging',   // signature satisfied, filling
-  ACTIVE: 'active',       // latched open
+  DORMANT: 'dormant', // receiving nothing
+  PARTIAL: 'partial', // receiving light, signature incomplete
+  REJECTED: 'rejected', // receiving a wavelength it refuses
+  CHARGING: 'charging', // signature satisfied, filling
+  ACTIVE: 'active', // latched open
 });
 
 /** Visual identity per element — distinct shape AND distinct colour, so
  *  the locks never depend on colour alone to be told apart. */
 export const ELEMENTS = Object.freeze({
-  azure:   { label: 'Azure',   glyph: '◈', sides: 6, accent: '#45e6ff', motif: 'hexagonal' },
+  azure: { label: 'Azure', glyph: '◈', sides: 6, accent: '#45e6ff', motif: 'hexagonal' },
   verdant: { label: 'Verdant', glyph: '❖', sides: 3, accent: '#4ce36e', motif: 'triangular' },
-  solar:   { label: 'Solar',   glyph: '✸', sides: 8, accent: '#ffe34d', motif: 'octagonal' },
-  violet:  { label: 'Violet',  glyph: '✦', sides: 5, accent: '#9b6cff', motif: 'pentagonal' },
-  ember:   { label: 'Ember',   glyph: '▲', sides: 4, accent: '#ff7a4d', motif: 'diamond' },
-  tidal:   { label: 'Tidal',   glyph: '≈', sides: 7, accent: '#37d6bb', motif: 'heptagonal' },
+  solar: { label: 'Solar', glyph: '✸', sides: 8, accent: '#ffe34d', motif: 'octagonal' },
+  violet: { label: 'Violet', glyph: '✦', sides: 5, accent: '#9b6cff', motif: 'pentagonal' },
+  ember: { label: 'Ember', glyph: '▲', sides: 4, accent: '#ff7a4d', motif: 'diamond' },
+  tidal: { label: 'Tidal', glyph: '≈', sides: 7, accent: '#37d6bb', motif: 'heptagonal' },
 });
 
 export function createLock(spec, index) {
@@ -194,8 +194,7 @@ export function updateLocks(locks, receipts, dt) {
 /** Required locks only — optional ones are bonus objectives. */
 export const requiredLocks = (locks) => locks.filter((l) => !l.optional);
 
-export const allRequiredActive = (locks) =>
-  requiredLocks(locks).every((l) => l.active);
+export const allRequiredActive = (locks) => requiredLocks(locks).every((l) => l.active);
 
 export const activeCount = (locks) => locks.filter((l) => l.active).length;
 

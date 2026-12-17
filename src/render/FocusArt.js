@@ -33,7 +33,12 @@ export function resolveFocus(level, focus) {
     case 'barrier': {
       const b = level.barriers.find((k) => k.id === focus.id);
       if (!b) return null;
-      return { x: b.x + b.w / 2, y: b.y + b.h / 2, r: Math.max(b.w, b.h) * 0.8 + 16, label: b.name };
+      return {
+        x: b.x + b.w / 2,
+        y: b.y + b.h / 2,
+        r: Math.max(b.w, b.h) * 0.8 + 16,
+        label: b.name,
+      };
     }
     case 'walkway': {
       const w = level.decor?.walkway;

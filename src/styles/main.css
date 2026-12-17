@@ -24,16 +24,19 @@
 
   --panel: rgba(6, 22, 36, 0.82);
   --panel-edge: rgba(111, 242, 255, 0.22);
-  --font-ui: "Segoe UI", "Avenir Next", Inter, system-ui, -apple-system, sans-serif;
-  --font-mono: "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+  --font-ui: 'Segoe UI', 'Avenir Next', Inter, system-ui, -apple-system, sans-serif;
+  --font-mono: 'SF Mono', 'Cascadia Mono', Consolas, 'Roboto Mono', monospace;
   /* The game is dark by design: tell the UA so scrollbars and native
      controls are drawn dark too, whatever the system theme is. */
   color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   height: 100%;
@@ -65,12 +68,16 @@ html, body {
   pointer-events: none;
 }
 
-#ui-root > * { pointer-events: auto; }
+#ui-root > * {
+  pointer-events: auto;
+}
 
 .sr-only {
   position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -85,7 +92,9 @@ html, body {
   border-radius: 14px;
   backdrop-filter: blur(9px) saturate(1.1);
   -webkit-backdrop-filter: blur(9px) saturate(1.1);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .cs-btn {
@@ -98,7 +107,11 @@ html, body {
   border-radius: 10px;
   padding: 11px 22px;
   cursor: pointer;
-  transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease;
   text-align: center;
 }
 
@@ -114,9 +127,14 @@ html, body {
   outline-offset: 3px;
 }
 
-.cs-btn:active:not(:disabled) { transform: translateY(1px); }
+.cs-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
 
-.cs-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.cs-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 
 .cs-btn--primary {
   background: linear-gradient(180deg, rgba(76, 227, 154, 0.32), rgba(12, 70, 70, 0.6));
@@ -215,13 +233,17 @@ html, body {
   color: var(--turquoise);
 }
 
-.menu-card p, .menu-card li {
+.menu-card p,
+.menu-card li {
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--ink);
 }
 
-.menu-card ul { margin: 6px 0; padding-left: 20px; }
+.menu-card ul {
+  margin: 6px 0;
+  padding-left: 20px;
+}
 
 .key-table {
   width: 100%;
@@ -230,8 +252,14 @@ html, body {
   margin-top: 6px;
 }
 
-.key-table td { padding: 6px 10px; border-bottom: 1px solid rgba(127, 166, 181, 0.16); }
-.key-table td:first-child { color: var(--ink-dim); width: 48%; }
+.key-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(127, 166, 181, 0.16);
+}
+.key-table td:first-child {
+  color: var(--ink-dim);
+  width: 48%;
+}
 
 kbd {
   font-family: var(--font-mono);
@@ -283,7 +311,11 @@ kbd {
   letter-spacing: 0.08em;
 }
 
-.level-tile .lt-done { font-size: 12px; color: var(--emerald); letter-spacing: 0.08em; }
+.level-tile .lt-done {
+  font-size: 12px;
+  color: var(--emerald);
+  letter-spacing: 0.08em;
+}
 
 .level-tile:hover:not(.is-locked) {
   border-color: rgba(69, 230, 255, 0.5);
@@ -316,7 +348,7 @@ kbd {
   color: var(--ink);
 }
 
-.setting-row input[type="range"] {
+.setting-row input[type='range'] {
   flex: 1;
   accent-color: #37d6bb;
   height: 4px;
@@ -332,42 +364,54 @@ kbd {
 
 .switch {
   position: relative;
-  width: 46px; height: 24px;
+  width: 46px;
+  height: 24px;
   border-radius: 12px;
   background: rgba(127, 166, 181, 0.22);
   border: 1px solid rgba(127, 166, 181, 0.35);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
   flex: 0 0 auto;
 }
 
 .switch::after {
-  content: "";
+  content: '';
   position: absolute;
-  top: 2px; left: 2px;
-  width: 18px; height: 18px;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--ink-dim);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
 }
 
-.switch[aria-checked="true"] {
+.switch[aria-checked='true'] {
   background: rgba(55, 214, 187, 0.35);
   border-color: var(--turquoise);
 }
 
-.switch[aria-checked="true"]::after {
+.switch[aria-checked='true']::after {
   transform: translateX(22px);
   background: #061423;
 }
 
-.switch:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.switch:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
 
 /* ---------- HUD ---------- */
 
 .hud-top {
   position: absolute;
-  top: 14px; left: 14px; right: 14px;
+  top: 14px;
+  left: 14px;
+  right: 14px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -375,7 +419,9 @@ kbd {
   pointer-events: none;
 }
 
-.hud-top > * { pointer-events: auto; }
+.hud-top > * {
+  pointer-events: auto;
+}
 
 .hud-objective {
   padding: 11px 16px;
@@ -397,23 +443,32 @@ kbd {
   color: var(--ink);
 }
 
-.hud-buttons { display: flex; gap: 8px; }
+.hud-buttons {
+  display: flex;
+  gap: 8px;
+}
 
 .hud-btn {
-  width: 40px; height: 40px;
-  display: grid; place-items: center;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   font-size: 15px;
   padding: 0;
   border-radius: 10px;
 }
 
-.hud-btn span { font-family: var(--font-mono); font-weight: 600; }
+.hud-btn span {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
 
 /* lock roster (right rail) */
 
 .lock-rail {
   position: absolute;
-  top: 112px; right: 14px;
+  top: 112px;
+  right: 14px;
   width: var(--right-col);
   padding: 12px 13px;
   display: flex;
@@ -448,11 +503,18 @@ kbd {
   border-radius: 10px;
   padding: 9px 10px;
   background: rgba(3, 12, 22, 0.5);
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 
-.lock-item.is-satisfied { border-color: rgba(76, 227, 154, 0.55); background: rgba(10, 44, 34, 0.45); }
-.lock-item.is-blocked { border-color: rgba(255, 194, 77, 0.45); }
+.lock-item.is-satisfied {
+  border-color: rgba(76, 227, 154, 0.55);
+  background: rgba(10, 44, 34, 0.45);
+}
+.lock-item.is-blocked {
+  border-color: rgba(255, 194, 77, 0.45);
+}
 
 .lock-item .li-head {
   display: flex;
@@ -476,8 +538,12 @@ kbd {
   white-space: nowrap;
 }
 
-.lock-item.is-satisfied .li-state { color: var(--emerald); }
-.lock-item.is-blocked .li-state { color: var(--amber); }
+.lock-item.is-satisfied .li-state {
+  color: var(--emerald);
+}
+.lock-item.is-blocked .li-state {
+  color: var(--amber);
+}
 
 .band-row {
   display: flex;
@@ -512,7 +578,10 @@ kbd {
   position: relative;
 }
 
-.band-chip.is-off { color: rgba(207, 238, 242, 0.3); background: rgba(255, 255, 255, 0.04); }
+.band-chip.is-off {
+  color: rgba(207, 238, 242, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
 
 .lock-progress {
   height: 4px;
@@ -611,7 +680,9 @@ kbd {
   gap: 10px;
   pointer-events: none;
 }
-.bottom-center > * { pointer-events: auto; }
+.bottom-center > * {
+  pointer-events: auto;
+}
 
 .status-strip {
   width: 100%;
@@ -649,22 +720,48 @@ kbd {
   overflow: hidden;
 }
 
-.status-card .sc-meter > i { display: block; height: 100%; transition: width 0.12s linear, background 0.3s ease; }
+.status-card .sc-meter > i {
+  display: block;
+  height: 100%;
+  transition:
+    width 0.12s linear,
+    background 0.3s ease;
+}
 
-.sc-value.v-calm { color: var(--emerald); }
-.sc-value.v-warn { color: var(--amber); }
-.sc-value.v-bad  { color: var(--coral); }
-.sc-value.v-info { color: var(--cyan); }
+.sc-value.v-calm {
+  color: var(--emerald);
+}
+.sc-value.v-warn {
+  color: var(--amber);
+}
+.sc-value.v-bad {
+  color: var(--coral);
+}
+.sc-value.v-info {
+  color: var(--cyan);
+}
 
 /* noise pips */
-.noise-pips { display: flex; gap: 3px; margin-top: 7px; }
+.noise-pips {
+  display: flex;
+  gap: 3px;
+  margin-top: 7px;
+}
 .noise-pips > i {
-  width: 13px; height: 4px; border-radius: 2px;
+  width: 13px;
+  height: 4px;
+  border-radius: 2px;
   background: rgba(127, 166, 181, 0.22);
 }
-.noise-pips > i.on-1 { background: var(--turquoise); }
-.noise-pips > i.on-2 { background: var(--amber); }
-.noise-pips > i.on-3 { background: var(--coral); }
+.noise-pips > i.on-1 {
+  background: var(--turquoise);
+}
+.noise-pips > i.on-2 {
+  background: var(--amber);
+}
+.noise-pips > i.on-3 {
+  background: var(--coral);
+}
 
 /* ---------- tutorial / toast ---------- */
 
@@ -672,7 +769,8 @@ kbd {
   /* Centred with auto margins rather than a transform: the rise-in
      keyframe animates `transform`, which would cancel translateX(-50%). */
   position: absolute;
-  left: 0; right: 0;
+  left: 0;
+  right: 0;
   margin: 0 auto;
   top: 84px;
   /* Never grow into the lock rail or the HUD buttons. */
@@ -680,7 +778,9 @@ kbd {
   padding: 14px 18px 13px;
   animation: rise-in 0.35s ease both;
   border-color: rgba(55, 214, 187, 0.45);
-  box-shadow: 0 18px 44px rgba(2, 10, 18, 0.5), 0 0 0 1px rgba(55, 214, 187, 0.12);
+  box-shadow:
+    0 18px 44px rgba(2, 10, 18, 0.5),
+    0 0 0 1px rgba(55, 214, 187, 0.12);
 }
 
 .tutorial-box .tb-head {
@@ -692,9 +792,11 @@ kbd {
 
 .tutorial-box .tb-icon {
   flex: 0 0 auto;
-  width: 26px; height: 26px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  display: grid; place-items: center;
+  display: grid;
+  place-items: center;
   background: rgba(55, 214, 187, 0.16);
   border: 1px solid rgba(55, 214, 187, 0.5);
   font-family: var(--font-mono);
@@ -717,12 +819,17 @@ kbd {
   gap: 5px;
 }
 .tutorial-box .tb-dots > i {
-  width: 7px; height: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.16);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
-.tutorial-box .tb-dots > i.is-done { background: rgba(55, 214, 187, 0.55); }
+.tutorial-box .tb-dots > i.is-done {
+  background: rgba(55, 214, 187, 0.55);
+}
 .tutorial-box .tb-dots > i.is-now {
   background: var(--turquoise);
   transform: scale(1.35);
@@ -734,7 +841,11 @@ kbd {
   color: var(--ink);
   margin-bottom: 5px;
 }
-.tutorial-box .tb-text { font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+.tutorial-box .tb-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
 
 /* The "what to do now" line on an interaction-gated step. */
 .tutorial-box .tb-hint {
@@ -752,14 +863,19 @@ kbd {
   gap: 8px;
   margin-top: 12px;
 }
-.tutorial-box .tb-actions .cs-btn { padding: 7px 14px; font-size: 12.5px; }
+.tutorial-box .tb-actions .cs-btn {
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
 
 /* A waiting step gets a travelling edge, so "the game wants something"
    is legible at a glance and not only from the text. */
 .tutorial-box.is-waiting::after {
   content: '';
   position: absolute;
-  left: 0; right: 0; bottom: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 2px;
   border-radius: 0 0 var(--radius) var(--radius);
   background: linear-gradient(90deg, transparent, var(--amber), transparent);
@@ -768,11 +884,18 @@ kbd {
   animation: sweep 2.2s linear infinite;
 }
 @keyframes sweep {
-  from { background-position: -60% 0; }
-  to   { background-position: 160% 0; }
+  from {
+    background-position: -60% 0;
+  }
+  to {
+    background-position: 160% 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tutorial-box.is-waiting::after { animation: none; background-position: 25% 0; }
+  .tutorial-box.is-waiting::after {
+    animation: none;
+    background-position: 25% 0;
+  }
 }
 
 /* ---------- assist controls (undo / redo / hint) ---------- */
@@ -825,14 +948,20 @@ kbd {
   line-height: 1;
   padding: 2px 4px;
 }
-.hint-panel .hp-close:hover { color: var(--ink); }
+.hint-panel .hp-close:hover {
+  color: var(--ink);
+}
 .hint-panel .hp-title {
   font-size: 13.5px;
   font-weight: 500;
   margin-bottom: 4px;
   color: var(--ink);
 }
-.hint-panel .hp-text { font-size: 12.5px; line-height: 1.55; color: var(--ink); }
+.hint-panel .hp-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
 .hint-panel .hp-more {
   margin-top: 8px;
   font-size: 11px;
@@ -863,9 +992,18 @@ kbd {
   text-overflow: ellipsis;
 }
 
-.toast.t-good { border-color: rgba(76, 227, 154, 0.55); color: #cafce2; }
-.toast.t-warn { border-color: rgba(255, 194, 77, 0.55); color: #ffe6b5; }
-.toast.t-bad  { border-color: rgba(255, 107, 99, 0.55); color: #ffd3d0; }
+.toast.t-good {
+  border-color: rgba(76, 227, 154, 0.55);
+  color: #cafce2;
+}
+.toast.t-warn {
+  border-color: rgba(255, 194, 77, 0.55);
+  color: #ffe6b5;
+}
+.toast.t-bad {
+  border-color: rgba(255, 107, 99, 0.55);
+  color: #ffd3d0;
+}
 
 /* ---------- overlays ---------- */
 
@@ -898,13 +1036,17 @@ kbd {
 
 .overlay-card.v-win h2 {
   background: linear-gradient(180deg, #e9fff4, #4ce39a);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   filter: drop-shadow(0 0 20px rgba(76, 227, 154, 0.4));
 }
 
 .overlay-card.v-lose h2 {
   background: linear-gradient(180deg, #fff0ef, #ff6b63);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   filter: drop-shadow(0 0 20px rgba(255, 107, 99, 0.35));
 }
 
@@ -934,7 +1076,9 @@ kbd {
   border-bottom: 1px solid rgba(127, 166, 181, 0.18);
 }
 
-.overlay-stats .os-item { text-align: center; }
+.overlay-stats .os-item {
+  text-align: center;
+}
 .overlay-stats .os-label {
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -958,8 +1102,15 @@ kbd {
 
 /* ---------- misc ---------- */
 
-.credits-list { font-size: 14px; line-height: 1.9; color: var(--ink); }
-.credits-list strong { color: var(--cyan); font-weight: 500; }
+.credits-list {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink);
+}
+.credits-list strong {
+  color: var(--cyan);
+  font-weight: 500;
+}
 
 .fps-readout {
   position: absolute;
@@ -973,12 +1124,40 @@ kbd {
   opacity: 0.75;
 }
 
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- responsive ladder ----------
@@ -989,39 +1168,100 @@ kbd {
    plainly that this puzzle wants a wider window.                       */
 
 @media (max-width: 1400px) {
-  :root { --left-col: min(300px, 34vw); --right-col: 236px; }
-  .lock-rail { width: var(--right-col); }
-  .tutorial-box { width: clamp(280px, calc(100vw - 560px), 520px); }
+  :root {
+    --left-col: min(300px, 34vw);
+    --right-col: 236px;
+  }
+  .lock-rail {
+    width: var(--right-col);
+  }
+  .tutorial-box {
+    width: clamp(280px, calc(100vw - 560px), 520px);
+  }
 }
 
 @media (max-width: 1200px) {
-  :root { --left-col: min(290px, 34vw); --right-col: 212px; }
-  .lock-rail { width: var(--right-col); font-size: 12px; }
-  .lock-rail .band-chip { min-width: 17px; font-size: 8.5px; }
-  .inspector .in-desc { font-size: 11.5px; }
-  .tutorial-box { top: 108px; padding: 12px 15px; }
-  .tutorial-box .tb-text { font-size: 12.5px; }
-  .status-card { min-width: 132px; padding: 7px 11px; }
+  :root {
+    --left-col: min(290px, 34vw);
+    --right-col: 212px;
+  }
+  .lock-rail {
+    width: var(--right-col);
+    font-size: 12px;
+  }
+  .lock-rail .band-chip {
+    min-width: 17px;
+    font-size: 8.5px;
+  }
+  .inspector .in-desc {
+    font-size: 11.5px;
+  }
+  .tutorial-box {
+    top: 108px;
+    padding: 12px 15px;
+  }
+  .tutorial-box .tb-text {
+    font-size: 12.5px;
+  }
+  .status-card {
+    min-width: 132px;
+    padding: 7px 11px;
+  }
 }
 
 @media (max-width: 1040px) {
-  .hud-btn { width: 34px; height: 34px; font-size: 13px; border-radius: 9px; }
-  .hud-btn.is-wide { min-width: 54px; padding: 0 10px; font-size: 11px; }
-  .hud-assist { top: 56px; }
-  :root { --left-col: min(260px, 36vw); --right-col: 196px; }
-  .lock-rail { top: 100px; width: var(--right-col); padding: 10px 11px; }
-  .lock-rail .lock-note { font-size: 10.5px; }
-  .inspector { padding: 10px 12px; }
-  .status-card { min-width: 118px; }
-  .ho-level { font-size: 10px; }
-  .ho-text { font-size: 12.5px; }
+  .hud-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+  .hud-btn.is-wide {
+    min-width: 54px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .hud-assist {
+    top: 56px;
+  }
+  :root {
+    --left-col: min(260px, 36vw);
+    --right-col: 196px;
+  }
+  .lock-rail {
+    top: 100px;
+    width: var(--right-col);
+    padding: 10px 11px;
+  }
+  .lock-rail .lock-note {
+    font-size: 10.5px;
+  }
+  .inspector {
+    padding: 10px 12px;
+  }
+  .status-card {
+    min-width: 118px;
+  }
+  .ho-level {
+    font-size: 10px;
+  }
+  .ho-text {
+    font-size: 12.5px;
+  }
 }
 
 /* Below this the stage is too narrow to flank: the rail and the
    inspector come off the sides and the status strip wraps. */
 @media (max-width: 900px) {
-  .hud-top { flex-direction: column; gap: 8px; }
-  .hud-assist { position: static; margin: 0 14px; justify-content: flex-start; }
+  .hud-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hud-assist {
+    position: static;
+    margin: 0 14px;
+    justify-content: flex-start;
+  }
 
   .lock-rail {
     position: static;
@@ -1029,7 +1269,9 @@ kbd {
     margin: 6px 14px 0;
     max-height: 30vh;
   }
-  .rail-scroll { max-height: 24vh; }
+  .rail-scroll {
+    max-height: 24vh;
+  }
 
   .left-stack {
     position: static;
@@ -1046,7 +1288,9 @@ kbd {
 
   /* Everything flows in one scrollable column at this size, so a player
      who dismisses the advisory still gets a usable, non-overlapping HUD. */
-  #ui-root { overflow-y: auto; }
+  #ui-root {
+    overflow-y: auto;
+  }
 
   .bottom-center {
     position: static;
@@ -1055,10 +1299,16 @@ kbd {
     right: auto;
     bottom: auto;
   }
-  .status-card { min-width: 104px; padding: 6px 9px; }
-  .sc-label { font-size: 9px; }
-  .sc-value { font-size: 11.5px; }
-
+  .status-card {
+    min-width: 104px;
+    padding: 6px 9px;
+  }
+  .sc-label {
+    font-size: 9px;
+  }
+  .sc-value {
+    font-size: 11.5px;
+  }
 }
 
 /* ---------- viewport advisory ----------
@@ -1102,13 +1352,17 @@ kbd {
 
 /* Too narrow for the stage to be readable at all, in either direction. */
 @media (max-width: 820px), (max-height: 460px) {
-  .viewport-notice:not(.is-dismissed) { display: grid; }
+  .viewport-notice:not(.is-dismissed) {
+    display: grid;
+  }
 }
 
 /* Portrait phones and tablets: the stage is 16:9, so portrait wastes
    most of the window. Advise rotating rather than pretending it fits. */
 @media (orientation: portrait) and (max-width: 900px) {
-  .viewport-notice:not(.is-dismissed) { display: grid; }
+  .viewport-notice:not(.is-dismissed) {
+    display: grid;
+  }
 }
 
 /* ---------- completion extras ---------- */
@@ -1217,7 +1471,9 @@ kbd {
   font-size: 0.97rem;
   color: #b9e8ff;
   border-radius: 6px;
-  transition: color 140ms ease, background 140ms ease;
+  transition:
+    color 140ms ease,
+    background 140ms ease;
 }
 
 .guide-section > summary::-webkit-details-marker {

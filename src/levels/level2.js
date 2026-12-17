@@ -116,7 +116,14 @@ export const level2 = {
     },
 
     /* ---------------- lower grating and its two nodes ----------------- */
-    { id: 'prism-d', kind: 'prism', x: 420, y: 640, rotationDeg: 340, label: 'Lower Grating Prism' },
+    {
+      id: 'prism-d',
+      kind: 'prism',
+      x: 420,
+      y: 640,
+      rotationDeg: 340,
+      label: 'Lower Grating Prism',
+    },
     {
       id: 'lens-d',
       kind: 'lens',

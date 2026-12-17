@@ -11,18 +11,18 @@ npm test
 
 **253 tests across 10 files. All pass. None skipped.**
 
-| File | Tests | Covers |
-|---|---:|---|
-| `tests/optics.test.js` | 40 | Spectrum model, prism dispersion, mirror reflection, lens collimation, filter blocking, splitter, beam geometry, multi-node routing |
-| `tests/tutorial.test.js` | 36 | The tutorial engine, every authored step of both levels, skip, replay, persistence, stuck-card prevention |
-| `tests/sentry.test.js` | 27 | Patrol, hearing, the six-state machine, investigation, recovery, capture, restart |
-| `tests/levels.test.js` | 24 | Both levels completable, alternative routes, progression, restart integrity |
-| `tests/tide.test.js` | 23 | All five barrier phases, warning timing, beam interruption, determinism, restart |
-| `tests/locks.test.js` | 22 | Required signatures, missing bands, charge and latch, rejection, explanations |
-| `tests/hints.test.js` | 18 | The three hint tiers, contextual accuracy, agreement with the authored solution |
-| `tests/guide.test.js` | 30 | The published guide against the implementation: PDF present and valid, every documented adjustment matches the executed walkthrough, noise distances, filter presets, bound keys, all links resolve |
-| `tests/history.test.js` | 18 | Undo and redo, snapshot integrity, depth limit, what undo deliberately does *not* rewind |
-| `tests/walkthrough.test.js` | 15 | Both published walkthroughs replayed to victory, exact orientations, adjustment counts, sentry silence, tide timings, a reachable defeat |
+| File                        | Tests | Covers                                                                                                                                                                                              |
+| --------------------------- | ----: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/optics.test.js`      |    40 | Spectrum model, prism dispersion, mirror reflection, lens collimation, filter blocking, splitter, beam geometry, multi-node routing                                                                 |
+| `tests/tutorial.test.js`    |    36 | The tutorial engine, every authored step of both levels, skip, replay, persistence, stuck-card prevention                                                                                           |
+| `tests/sentry.test.js`      |    27 | Patrol, hearing, the six-state machine, investigation, recovery, capture, restart                                                                                                                   |
+| `tests/levels.test.js`      |    24 | Both levels completable, alternative routes, progression, restart integrity                                                                                                                         |
+| `tests/tide.test.js`        |    23 | All five barrier phases, warning timing, beam interruption, determinism, restart                                                                                                                    |
+| `tests/locks.test.js`       |    22 | Required signatures, missing bands, charge and latch, rejection, explanations                                                                                                                       |
+| `tests/hints.test.js`       |    18 | The three hint tiers, contextual accuracy, agreement with the authored solution                                                                                                                     |
+| `tests/guide.test.js`       |    30 | The published guide against the implementation: PDF present and valid, every documented adjustment matches the executed walkthrough, noise distances, filter presets, bound keys, all links resolve |
+| `tests/history.test.js`     |    18 | Undo and redo, snapshot integrity, depth limit, what undo deliberately does _not_ rewind                                                                                                            |
+| `tests/walkthrough.test.js` |    15 | Both published walkthroughs replayed to victory, exact orientations, adjustment counts, sentry silence, tide timings, a reachable defeat                                                            |
 
 ## The player guide is tested, not just written
 

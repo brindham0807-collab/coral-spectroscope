@@ -43,7 +43,7 @@ describe('level data integrity', () => {
     }
   });
 
-  it('no two aperture components overlap (each would steal the other\'s light)', () => {
+  it("no two aperture components overlap (each would steal the other's light)", () => {
     for (const data of LEVELS) {
       const level = makeLevel(data);
       const apertures = level.components.filter((c) => c.def.shape === 'aperture');
@@ -170,10 +170,7 @@ describe('Level 2 — The Silent Current', () => {
     applySolution(level, level2.solution);
     applySolution(level, level2.altSolution);
     const res = runUntil(level, 70, (l) => lockById(l, 'lock-violet').active);
-    expect(
-      res.ok,
-      `bypass route failed.\n  ${lockReport(level)}`,
-    ).toBe(true);
+    expect(res.ok, `bypass route failed.\n  ${lockReport(level)}`).toBe(true);
   });
 
   it('the upper grating resolves its spectrum onto three distinct nodes', () => {

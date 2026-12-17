@@ -12,14 +12,7 @@
  * the regression tests rely on.
  */
 
-import {
-  rayCircle,
-  raySegment,
-  rayRect,
-  normAngle,
-  quantise,
-  EPS,
-} from '../core/MathUtils.js';
+import { rayCircle, raySegment, rayRect, normAngle, quantise, EPS } from '../core/MathUtils.js';
 import { MASK_NONE } from './Spectrum.js';
 import { SURFACE, APERTURE, plateEnds } from './Components.js';
 

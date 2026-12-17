@@ -6,11 +6,11 @@ with **H** or the **?** button.
 
 ## Selecting and inspecting
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Select a component | Click it | `Tab` / `Shift+Tab` to cycle, `↑` `↓` to step, `1`–`9` by index |
-| Inspect | Selecting shows the panel | `Space` or `Enter` |
-| Cancel selection | Click empty water | `Escape` |
+| Action             | Mouse                     | Keyboard                                                        |
+| ------------------ | ------------------------- | --------------------------------------------------------------- |
+| Select a component | Click it                  | `Tab` / `Shift+Tab` to cycle, `↑` `↓` to step, `1`–`9` by index |
+| Inspect            | Selecting shows the panel | `Space` or `Enter`                                              |
+| Cancel selection   | Click empty water         | `Escape`                                                        |
 
 Selecting is always free: it makes no sound and changes nothing. You can study
 the whole network before touching it, which matters on Level 2 where the
@@ -18,13 +18,13 @@ sentries listen.
 
 ## Adjusting components
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Rotate (fine, quiet) | Mouse wheel over the stage | `←` `→` |
-| Rotate (coarse, louder) | — | `Shift` + `←` `→` |
-| Move a movable component | Drag it inside its mount | — |
-| Retune a filter | — | `Q` / `E` |
-| Intake surge | — | `F` |
+| Action                   | Mouse                      | Keyboard          |
+| ------------------------ | -------------------------- | ----------------- |
+| Rotate (fine, quiet)     | Mouse wheel over the stage | `←` `→`           |
+| Rotate (coarse, louder)  | —                          | `Shift` + `←` `→` |
+| Move a movable component | Drag it inside its mount   | —                 |
+| Retune a filter          | —                          | `Q` / `E`         |
+| Intake surge             | —                          | `F`               |
 
 A fine turn is nearly silent. A coarse turn is heard across a wider radius,
 and the intake surge re-seats every beam at once and is heard across the whole
@@ -36,13 +36,13 @@ accident.
 
 ## Help and history
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Undo | The `↶` button | `Z`, or `Ctrl`/`Cmd`+`Z` |
-| Redo | The `↷` button | `X`, or `Ctrl`/`Cmd`+`Shift`+`Z`, or `Ctrl`+`Y` |
-| Ask for a hint | The **Hint** button | `G` |
-| Tutorial: next step | The **Next** button on the card | `N` |
-| Skip the tutorial | The **Skip tutorial** button | — |
+| Action              | Mouse                           | Keyboard                                        |
+| ------------------- | ------------------------------- | ----------------------------------------------- |
+| Undo                | The `↶` button                  | `Z`, or `Ctrl`/`Cmd`+`Z`                        |
+| Redo                | The `↷` button                  | `X`, or `Ctrl`/`Cmd`+`Shift`+`Z`, or `Ctrl`+`Y` |
+| Ask for a hint      | The **Hint** button             | `G`                                             |
+| Tutorial: next step | The **Next** button on the card | `N`                                             |
+| Skip the tutorial   | The **Skip tutorial** button    | —                                               |
 
 Press Hint again to escalate: tier 1 names the lock, tier 2 explains the
 optics, tier 3 gives the exact adjustment. Undo rewinds your adjustments only;
@@ -51,12 +51,12 @@ time rather than by you.
 
 ## Session
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Pause | The `⏸` button | `P` |
-| Restart the level | The `↻` button | `R` |
-| Mute audio | The `♪` button | `M` |
-| Controls sheet | The `?` button | `H` |
+| Action            | Mouse          | Keyboard |
+| ----------------- | -------------- | -------- |
+| Pause             | The `⏸` button | `P`      |
+| Restart the level | The `↻` button | `R`      |
+| Mute audio        | The `♪` button | `M`      |
+| Controls sheet    | The `?` button | `H`      |
 
 Restarting while locks are open asks first. Restarting an untouched level
 happens immediately.

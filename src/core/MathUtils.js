@@ -138,8 +138,7 @@ export function segmentHitsCircle(ax, ay, bx, by, cx, cy, r) {
   return pointSegmentDistance(cx, cy, ax, ay, bx, by) <= r;
 }
 
-export const pointInRect = (px, py, x, y, w, h) =>
-  px >= x && px <= x + w && py >= y && py <= y + h;
+export const pointInRect = (px, py, x, y, w, h) => px >= x && px <= x + w && py >= y && py <= y + h;
 
 /** Round to a fixed number of decimals — used to quantise trace keys. */
 export const quantise = (v, step) => Math.round(v / step) * step;

@@ -46,11 +46,19 @@ export class Tutorial {
       onClick: () => this.cb.onSkip?.(),
     });
 
-    this.node = el('div', { class: 'cs-panel tutorial-box', role: 'region', 'aria-label': 'Tutorial' }, [
-      el('div', { class: 'tb-head' }, [el('div', { class: 'tb-icon', text: '◈' }), counter, dots]),
-      el('div', { class: 'tb-body' }, [title, text, hint]),
-      el('div', { class: 'tb-actions' }, [skip, next]),
-    ]);
+    this.node = el(
+      'div',
+      { class: 'cs-panel tutorial-box', role: 'region', 'aria-label': 'Tutorial' },
+      [
+        el('div', { class: 'tb-head' }, [
+          el('div', { class: 'tb-icon', text: '◈' }),
+          counter,
+          dots,
+        ]),
+        el('div', { class: 'tb-body' }, [title, text, hint]),
+        el('div', { class: 'tb-actions' }, [skip, next]),
+      ],
+    );
 
     this.counterNode = counter;
     this.titleNode = title;

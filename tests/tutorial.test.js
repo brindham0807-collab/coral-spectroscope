@@ -67,15 +67,19 @@ describe('authored steps are sound', () => {
   });
 
   it('catches a lock-count gate larger than the level', () => {
-    const bad = [{ id: 'x', title: 'T', text: 'B', advance: { on: Advance.LOCK_COUNT, count: 99 } }];
+    const bad = [
+      { id: 'x', title: 'T', text: 'B', advance: { on: Advance.LOCK_COUNT, count: 99 } },
+    ];
     expect(validateSteps(bad, level1)[0]).toContain('only has');
   });
 
   it('catches an unknown condition and a missing one', () => {
-    expect(validateSteps([{ id: 'a', title: 'T', text: 'B', advance: { on: 'teleport' } }], level1)[0])
-      .toContain('unknown advance condition');
-    expect(validateSteps([{ id: 'a', title: 'T', text: 'B' }], level1)[0])
-      .toContain('missing advance condition');
+    expect(
+      validateSteps([{ id: 'a', title: 'T', text: 'B', advance: { on: 'teleport' } }], level1)[0],
+    ).toContain('unknown advance condition');
+    expect(validateSteps([{ id: 'a', title: 'T', text: 'B' }], level1)[0]).toContain(
+      'missing advance condition',
+    );
   });
 
   it('catches duplicate step ids', () => {
@@ -156,7 +160,13 @@ describe('engine progression', () => {
 
   it('a fallback releases a step that is never satisfied', () => {
     const e = new TutorialEngine([
-      { id: 'stuck', title: 'T', text: '…', advance: { on: Advance.LIT, target: 'nope' }, fallback: 5 },
+      {
+        id: 'stuck',
+        title: 'T',
+        text: '…',
+        advance: { on: Advance.LIT, target: 'nope' },
+        fallback: 5,
+      },
       { id: 'free', title: 'T', text: '…', advance: { on: Advance.ACKNOWLEDGE } },
     ]);
     e.reset();

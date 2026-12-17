@@ -464,7 +464,10 @@ function paintFilter(ctx, comp, _t) {
   } else {
     const wg = ctx.createLinearGradient(0, -r, 0, r);
     bands.forEach((b, i) => {
-      wg.addColorStop(bands.length === 1 ? 0 : i / (bands.length - 1), rgba(b.css, 0.45 + lit * 0.3));
+      wg.addColorStop(
+        bands.length === 1 ? 0 : i / (bands.length - 1),
+        rgba(b.css, 0.45 + lit * 0.3),
+      );
     });
     if (bands.length === 1) wg.addColorStop(1, rgba(bands[0].css, 0.45 + lit * 0.3));
     ctx.fillStyle = wg;
@@ -495,9 +498,7 @@ function paintFilter(ctx, comp, _t) {
     const on = (comp.passMask >> i) & 1;
     ctx.beginPath();
     ctx.arc(Math.cos(a) * (r + 11), Math.sin(a) * (r + 11), 2.6, 0, TAU);
-    ctx.fillStyle = on
-      ? rgba(maskToBands(1 << i)[0].css, 0.95)
-      : rgba(PALETTE.inkDim, 0.28);
+    ctx.fillStyle = on ? rgba(maskToBands(1 << i)[0].css, 0.95) : rgba(PALETTE.inkDim, 0.28);
     ctx.fill();
   }
 

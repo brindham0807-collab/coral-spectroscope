@@ -10,13 +10,37 @@
 
 /** Ordered band table. Index === bit position in a spectral mask. */
 export const BANDS = Object.freeze([
-  { id: 'violet', index: 0, nm: 410, label: 'Violet', short: 'VI', css: '#9b6cff', glow: '#c7a4ff' },
-  { id: 'blue',   index: 1, nm: 460, label: 'Blue',   short: 'BL', css: '#4d7cff', glow: '#9bb6ff' },
-  { id: 'cyan',   index: 2, nm: 495, label: 'Cyan',   short: 'CY', css: '#45e6ff', glow: '#b4f6ff' },
-  { id: 'green',  index: 3, nm: 530, label: 'Green',  short: 'GR', css: '#4ce36e', glow: '#b2f8c2' },
-  { id: 'yellow', index: 4, nm: 575, label: 'Yellow', short: 'YE', css: '#ffe34d', glow: '#fff4b0' },
-  { id: 'orange', index: 5, nm: 605, label: 'Orange', short: 'OR', css: '#ff9c3d', glow: '#ffd0a0' },
-  { id: 'red',    index: 6, nm: 660, label: 'Red',    short: 'RD', css: '#ff5a52', glow: '#ffb3ae' },
+  {
+    id: 'violet',
+    index: 0,
+    nm: 410,
+    label: 'Violet',
+    short: 'VI',
+    css: '#9b6cff',
+    glow: '#c7a4ff',
+  },
+  { id: 'blue', index: 1, nm: 460, label: 'Blue', short: 'BL', css: '#4d7cff', glow: '#9bb6ff' },
+  { id: 'cyan', index: 2, nm: 495, label: 'Cyan', short: 'CY', css: '#45e6ff', glow: '#b4f6ff' },
+  { id: 'green', index: 3, nm: 530, label: 'Green', short: 'GR', css: '#4ce36e', glow: '#b2f8c2' },
+  {
+    id: 'yellow',
+    index: 4,
+    nm: 575,
+    label: 'Yellow',
+    short: 'YE',
+    css: '#ffe34d',
+    glow: '#fff4b0',
+  },
+  {
+    id: 'orange',
+    index: 5,
+    nm: 605,
+    label: 'Orange',
+    short: 'OR',
+    css: '#ff9c3d',
+    glow: '#ffd0a0',
+  },
+  { id: 'red', index: 6, nm: 660, label: 'Red', short: 'RD', css: '#ff5a52', glow: '#ffb3ae' },
 ]);
 
 export const BAND_COUNT = BANDS.length;

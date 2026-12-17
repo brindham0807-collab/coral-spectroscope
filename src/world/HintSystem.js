@@ -30,7 +30,9 @@ export function focusLock(level) {
   const required = level.locks.filter((l) => !l.optional && !l.active);
   if (required.length > 0) {
     // The one closest to done is the most useful to talk about.
-    return required.slice().sort((a, b) => b.progress - a.progress || b.receivedMask - a.receivedMask)[0];
+    return required
+      .slice()
+      .sort((a, b) => b.progress - a.progress || b.receivedMask - a.receivedMask)[0];
   }
   return level.locks.find((l) => !l.active) ?? null;
 }

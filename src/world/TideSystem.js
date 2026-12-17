@@ -106,7 +106,10 @@ export function resetBarrier(barrier) {
  * Exported so tests can assert the cycle without stepping a whole level.
  */
 export function phaseAt(barrier, time) {
-  const t = barrier.period <= 0 ? 0 : ((time + barrier.phaseOffset) % barrier.period + barrier.period) % barrier.period;
+  const t =
+    barrier.period <= 0
+      ? 0
+      : (((time + barrier.phaseOffset) % barrier.period) + barrier.period) % barrier.period;
   let acc = 0;
   for (const state of PHASE_ORDER) {
     const dur = barrier.timings[state];

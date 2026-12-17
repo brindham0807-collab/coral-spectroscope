@@ -323,8 +323,9 @@ export class Background {
     const lift = 1 + restoration * 1.3;
     for (const p of this.plankton) {
       // Drifting upward on a slow current with a lateral wobble.
-      const y = ((p.y - t * p.speed) % (STAGE.height + 40) + STAGE.height + 40) %
-        (STAGE.height + 40) - 20;
+      const y =
+        ((((p.y - t * p.speed) % (STAGE.height + 40)) + STAGE.height + 40) % (STAGE.height + 40)) -
+        20;
       const x = p.x + Math.sin(t * 0.5 + p.phase) * 11 * p.drift;
       const twinkle = 0.45 + 0.55 * Math.sin(t * 1.7 + p.phase * 3);
       const a = p.bright * twinkle * 0.6 * lift;

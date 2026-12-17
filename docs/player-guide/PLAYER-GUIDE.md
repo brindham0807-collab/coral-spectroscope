@@ -17,7 +17,7 @@ signature it wants, hold it steady for a moment, and it latches open. Open
 every required lock and the shelf is restored.
 
 ![The main menu](../screenshots/01-main-menu.jpg)
-*Caption: The surface. Continue, Reef Shelves, Instructions and settings all live here.*
+_Caption: The surface. Continue, Reef Shelves, Instructions and settings all live here._
 
 ## What you are restoring
 
@@ -58,10 +58,10 @@ same every time you play.
 Light in this game is made of **seven bands**. That is the whole model — there
 is nothing between them and nothing outside them.
 
-| Band | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
-|---|---|---|---|---|---|---|---|
-| **Label in game** | VI | BL | CY | GR | YE | OR | RD |
-| **Wavelength** | 410 nm | 460 nm | 495 nm | 530 nm | 575 nm | 605 nm | 660 nm |
+| Band              | Violet | Blue   | Cyan   | Green  | Yellow | Orange | Red    |
+| ----------------- | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
+| **Label in game** | VI     | BL     | CY     | GR     | YE     | OR     | RD     |
+| **Wavelength**    | 410 nm | 460 nm | 495 nm | 530 nm | 575 nm | 605 nm | 660 nm |
 
 [DIAGRAM:spectrum]
 
@@ -71,7 +71,7 @@ along the prism's facing; violet trails off to one side, red to the other.
 
 > [!TIP]
 > No band is special. Violet is not "stronger" than red. A lock does not care
-> about brightness or order — only about *which* bands arrive together.
+> about brightness or order — only about _which_ bands arrive together.
 
 ## Reading a beam
 
@@ -97,11 +97,11 @@ violet 17° counter-clockwise of it, red 17° clockwise.
 
 > [!WARNING]
 > **Common mistake.** Players rotate the prism trying to aim one colour at a
-> lock directly. Usually you want to aim it so a *lens* catches the pair you
+> lock directly. Usually you want to aim it so a _lens_ catches the pair you
 > need — the prism is a distributor, not a pointer.
 
 ![A prism selected, with its inspector open](../screenshots/06-level1-prism-inspector.jpg)
-*Caption: Selecting an instrument fills the inspector: type, facing, what it is carrying, and what you can do to it.*
+_Caption: Selecting an instrument fills the inspector: type, facing, what it is carrying, and what you can do to it._
 
 ## Lens — Focusing Lens
 
@@ -110,12 +110,12 @@ all out **along the lens axis**, spectrum intact. The incoming angle is
 discarded entirely.
 
 **Why that matters.** This is the single most important idea in the game. A
-lens placed between two adjacent bands of a prism's fan will catch *exactly
-those two* and ignore the rest — the next band out passes well clear of the
+lens placed between two adjacent bands of a prism's fan will catch _exactly
+those two_ and ignore the rest — the next band out passes well clear of the
 aperture. That is how you select a pair.
 
-**How to use it.** Select and rotate. Rotating does not change *what* it
-collects, only *where it sends it*.
+**How to use it.** Select and rotate. Rotating does not change _what_ it
+collects, only _where it sends it_.
 
 > [!WARNING]
 > **Common mistake.** Expecting a lens to bend light like a mirror. It does
@@ -147,18 +147,18 @@ control.
 
 **The presets, in cycle order:**
 
-| # | Preset | # | Preset |
-|---|---|---|---|
-| 1 | Violet | 8 | Blue + Cyan |
-| 2 | Blue | 9 | Violet + Blue |
-| 3 | Cyan | 10 | Yellow + Orange |
-| 4 | Green | 11 | Orange + Red |
-| 5 | Yellow | 12 | Cold half (VI·BL·CY) |
-| 6 | Orange | 13 | Warm half (YE·OR·RD) |
-| 7 | Red | | |
+| #   | Preset | #   | Preset               |
+| --- | ------ | --- | -------------------- |
+| 1   | Violet | 8   | Blue + Cyan          |
+| 2   | Blue   | 9   | Violet + Blue        |
+| 3   | Cyan   | 10  | Yellow + Orange      |
+| 4   | Green  | 11  | Orange + Red         |
+| 5   | Yellow | 12  | Cold half (VI·BL·CY) |
+| 6   | Orange | 13  | Warm half (YE·OR·RD) |
+| 7   | Red    |     |                      |
 
 > [!TIP]
-> A filter can only ever *subtract*. If the band you need is not arriving at
+> A filter can only ever _subtract_. If the band you need is not arriving at
 > the filter in the first place, no amount of retuning will conjure it.
 
 ## Splitter — Current Splitter
@@ -177,44 +177,44 @@ Everything has both a mouse and a keyboard route.
 
 ## Selecting and inspecting
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Select an instrument | Click it | `Tab`, `↑` `↓`, or `1`–`9` |
-| Inspect | Hover or select | — |
-| Cancel the selection | Click open water | `Escape` |
+| Action               | Mouse            | Keyboard                   |
+| -------------------- | ---------------- | -------------------------- |
+| Select an instrument | Click it         | `Tab`, `↑` `↓`, or `1`–`9` |
+| Inspect              | Hover or select  | —                          |
+| Cancel the selection | Click open water | `Escape`                   |
 
 Selecting and inspecting are **completely silent**. Look as much as you like.
 
 ## Adjusting
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Rotate, fine (5°) | Mouse wheel | `←` `→` |
-| Rotate, coarse (15°) | `Shift` + wheel | `Shift` + `←` `→` |
-| Move a movable instrument | Drag it | — |
-| Retune a filter | Tuning arrows in the inspector | `Q` / `E` |
-| Intake surge | — | `F` |
+| Action                    | Mouse                          | Keyboard          |
+| ------------------------- | ------------------------------ | ----------------- |
+| Rotate, fine (5°)         | Mouse wheel                    | `←` `→`           |
+| Rotate, coarse (15°)      | `Shift` + wheel                | `Shift` + `←` `→` |
+| Move a movable instrument | Drag it                        | —                 |
+| Retune a filter           | Tuning arrows in the inspector | `Q` / `E`         |
+| Intake surge              | —                              | `F`               |
 
 ## Help and history
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Undo | `↶` button | `Z`, or `Ctrl`/`Cmd` + `Z` |
-| Redo | `↷` button | `X`, or `Ctrl`/`Cmd` + `Shift` + `Z` |
-| Hint (press again to escalate) | **Hint** button | `G` |
-| Advance the tutorial | **Next** on the card | `N` |
+| Action                         | Mouse                | Keyboard                             |
+| ------------------------------ | -------------------- | ------------------------------------ |
+| Undo                           | `↶` button           | `Z`, or `Ctrl`/`Cmd` + `Z`           |
+| Redo                           | `↷` button           | `X`, or `Ctrl`/`Cmd` + `Shift` + `Z` |
+| Hint (press again to escalate) | **Hint** button      | `G`                                  |
+| Advance the tutorial           | **Next** on the card | `N`                                  |
 
 ## Session
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Pause | Pause button | `P` |
-| Restart the shelf | Restart button | `R` |
-| Mute | Audio button | `M` |
-| Controls sheet | — | `H` |
+| Action            | Mouse          | Keyboard |
+| ----------------- | -------------- | -------- |
+| Pause             | Pause button   | `P`      |
+| Restart the shelf | Restart button | `R`      |
+| Mute              | Audio button   | `M`      |
+| Controls sheet    | —              | `H`      |
 
 ![The controls sheet, in game](../screenshots/16-controls.jpg)
-*Caption: The same table is available in game at any time — press H, or open it from the pause screen.*
+_Caption: The same table is available in game at any time — press H, or open it from the pause screen._
 
 ---
 
@@ -222,12 +222,12 @@ Selecting and inspecting are **completely silent**. Look as much as you like.
 
 Every lock in the roster on the right shows you four things.
 
-| Row | Meaning |
-|---|---|
-| **NEED** | The signature this lock absorbs. Highlighted chips are required bands. |
-| **GOT** | What is arriving right now. |
-| **State** | DORMANT, PARTIAL, REJECTED, CHARGING or OPEN. |
-| **The sentence underneath** | Exactly why it is not open yet. |
+| Row                         | Meaning                                                                |
+| --------------------------- | ---------------------------------------------------------------------- |
+| **NEED**                    | The signature this lock absorbs. Highlighted chips are required bands. |
+| **GOT**                     | What is arriving right now.                                            |
+| **State**                   | DORMANT, PARTIAL, REJECTED, CHARGING or OPEN.                          |
+| **The sentence underneath** | Exactly why it is not open yet.                                        |
 
 ## The five states
 
@@ -245,16 +245,16 @@ Every lock in the roster on the right shows you four things.
 
 The sentence under the lock tells you which of these it is:
 
-| What it says | What it means | What to do |
-|---|---|---|
-| *No light reaching the aperture* | Nothing is arriving at all | Trace the route back from the lock |
-| *Optical route sealed by a calcifying barrier* | A gate is in the way | Wait for it, or route around |
-| *Needs X. Currently absorbing Y* | Partial signature | Find where X is being lost |
-| *Light arrives but is too faint* | Too much splitting, or too long a route | Shorten or stop splitting |
-| *Rejecting X* | A forbidden band is arriving | Filter X out before the lock |
+| What it says                                   | What it means                           | What to do                         |
+| ---------------------------------------------- | --------------------------------------- | ---------------------------------- |
+| _No light reaching the aperture_               | Nothing is arriving at all              | Trace the route back from the lock |
+| _Optical route sealed by a calcifying barrier_ | A gate is in the way                    | Wait for it, or route around       |
+| _Needs X. Currently absorbing Y_               | Partial signature                       | Find where X is being lost         |
+| _Light arrives but is too faint_               | Too much splitting, or too long a route | Shorten or stop splitting          |
+| _Rejecting X_                                  | A forbidden band is arriving            | Filter X out before the lock       |
 
 ![Two locks open on Shelf 01](../screenshots/08-level1-locks-open.jpg)
-*Caption: Both locks open. Note the state words and progress — the roster never relies on colour alone.*
+_Caption: Both locks open. Note the state words and progress — the roster never relies on colour alone._
 
 ---
 
@@ -272,10 +272,10 @@ Dispersion Prism**. From there, two routes:
   **Nacre Mirror**, across through the **Calcite Absorption Filter**, and into
   the **Azure Lock**.
 
-| Lock | Needs |
-|---|---|
-| Verdant Lock | Green |
-| Azure Lock | Blue + Cyan |
+| Lock         | Needs       |
+| ------------ | ----------- |
+| Verdant Lock | Green       |
+| Azure Lock   | Blue + Cyan |
 
 ## The walkthrough
 
@@ -307,23 +307,23 @@ times** to reach **Blue + Cyan**.
 The Azure Lock begins charging and latches about 1.2 seconds later.
 
 ![Victory on Shelf 01](../screenshots/09-level1-victory.jpg)
-*Caption: Shelf restored. The completion screen reports your time, adjustments and hints used.*
+_Caption: Shelf restored. The completion screen reports your time, adjustments and hints used._
 
 ## Quick solution
 
-| Instrument | From | Keys | To |
-|---|---|---|---|
-| Primary Dispersion Prism | 35° | `←` × 7 | **0°** |
-| Collimating Lens | 320° | `←` × 10 | **270°** |
-| Nacre Mirror | 70° | `←` × 5 | **45°** |
-| Calcite Absorption Filter | Green | `E` × 4 | **Blue + Cyan** |
+| Instrument                | From  | Keys     | To              |
+| ------------------------- | ----- | -------- | --------------- |
+| Primary Dispersion Prism  | 35°   | `←` × 7  | **0°**          |
+| Collimating Lens          | 320°  | `←` × 10 | **270°**        |
+| Nacre Mirror              | 70°   | `←` × 5  | **45°**         |
+| Calcite Absorption Filter | Green | `E` × 4  | **Blue + Cyan** |
 
 **26 adjustments in total.** Verified end to end against the game's own
 simulation.
 
 ## Common mistakes on this shelf
 
-- **Turning the prism the wrong way.** From 35°, going *forwards* takes 65
+- **Turning the prism the wrong way.** From 35°, going _forwards_ takes 65
   presses to come round to 0°. Go backwards.
 - **Rotating the lens expecting it to pick different colours.** It will not.
   The lens's position decides what it collects; its rotation only decides
@@ -338,13 +338,13 @@ simulation.
 **Main objective:** four locks. **Bonus:** a fifth. **Perfect reading:** all
 five.
 
-| Lock | Needs | Fed by | Required? |
-|---|---|---|---|
-| Violet Lock | Violet + Blue | Node A | Main |
-| Solar Lock | Yellow + Orange | Node C | Main |
-| Azure Lock | Blue + Cyan | Node D | Main |
-| Ember Lock | Orange + Red | Node E → filter | Main |
-| Tidal Lock | Cyan + Green | Node B | **Bonus** |
+| Lock        | Needs           | Fed by          | Required? |
+| ----------- | --------------- | --------------- | --------- |
+| Violet Lock | Violet + Blue   | Node A          | Main      |
+| Solar Lock  | Yellow + Orange | Node C          | Main      |
+| Azure Lock  | Blue + Cyan     | Node D          | Main      |
+| Ember Lock  | Orange + Red    | Node E → filter | Main      |
+| Tidal Lock  | Cyan + Green    | Node B          | **Bonus** |
 
 ## The layout
 
@@ -360,7 +360,7 @@ red.
 > so, and the inspector confirms it when you select one.
 
 ![Shelf 02 at the start](../screenshots/10-level2-overview.jpg)
-*Caption: The walkway runs through the middle. Instruments above and below it; sentries along it.*
+_Caption: The walkway runs through the middle. Instruments above and below it; sentries along it._
 
 ## The walkthrough
 
@@ -404,20 +404,20 @@ blocks the long bands completely. Press `Q` **once** → **Orange + Red**.
 That is the whole puzzle: **54 adjustments**, no loud actions, all five locks.
 
 ![All five locks restored](../screenshots/13-campaign-victory.jpg)
-*Caption: A perfect reading — four main objectives and the bonus, with peak awareness at zero.*
+_Caption: A perfect reading — four main objectives and the bonus, with peak awareness at zero._
 
 ## Quick solution
 
-| Instrument | From | Keys | To |
-|---|---|---|---|
-| Upper Grating Prism | 25° | `←` × 5 | **0°** |
-| Node A — Short-band | 40° | `←` × 10 | **350°** |
-| Node B — Mid-band | 325° | `→` × 9 | **10°** |
-| Node C — Warm-band | 30° | `←` × 7 | **355°** |
-| Lower Grating Prism | 340° | `→` × 4 | **0°** |
-| Node D — Cold-pair | 35° | `←` × 8 | **355°** |
-| Node E — Long-band | 60° | `←` × 10 | **10°** |
-| Ember Approach Filter | Cold half | `Q` × 1 | **Orange + Red** |
+| Instrument            | From      | Keys     | To               |
+| --------------------- | --------- | -------- | ---------------- |
+| Upper Grating Prism   | 25°       | `←` × 5  | **0°**           |
+| Node A — Short-band   | 40°       | `←` × 10 | **350°**         |
+| Node B — Mid-band     | 325°      | `→` × 9  | **10°**          |
+| Node C — Warm-band    | 30°       | `←` × 7  | **355°**         |
+| Lower Grating Prism   | 340°      | `→` × 4  | **0°**           |
+| Node D — Cold-pair    | 35°       | `←` × 8  | **355°**         |
+| Node E — Long-band    | 60°       | `←` × 10 | **10°**          |
+| Ember Approach Filter | Cold half | `Q` × 1  | **Orange + Red** |
 
 ## If the Upper Gate seals on you
 
@@ -430,7 +430,7 @@ beat it. If you do not, you have two options, and both genuinely work:
 When the gate recedes, the lock charges and opens by itself.
 
 **Take the bypass.** Aim **Node A** to **0°** instead (`←` × 8 from its
-starting 40°) so the beam runs level *underneath* the gate, then rotate the
+starting 40°) so the beam runs level _underneath_ the gate, then rotate the
 **Bypass Nacre Mirror** from 180° to **225°** (`→` × 9) to fold it up into the
 lock. This route never passes through the gate at all.
 
@@ -440,7 +440,7 @@ lock. This route never passes through the gate at all.
 > simpler.
 
 ![A route sealed mid-charge](../screenshots/11-level2-tide-sealed.jpg)
-*Caption: A sealed corridor says so explicitly. The beam ends in a cross, and the lock names the barrier.*
+_Caption: A sealed corridor says so explicitly. The beam ends in a cross, and the lock names the barrier._
 
 ## The bonus lock
 
@@ -460,15 +460,15 @@ many locks you have opened.
 
 Noise is measured as a distance it carries through the water:
 
-| Action | Carries | Safe on this shelf? |
-|---|---|---|
-| Selecting, hovering, inspecting | **Nothing at all** | Always |
-| Opening menus, reading the roster | **Nothing at all** | Always |
-| A fine turn (`←` `→`, wheel) | **95 units** | **Always — see below** |
-| A coarse turn (`Shift`) | **224 units** | Risky near the walkway |
-| Dragging a movable instrument | 95 units (224 if coarse) | Usually fine |
-| Undo or redo | 95 units | Always |
-| An intake surge (`F`) | **335 units** | Risky |
+| Action                            | Carries                  | Safe on this shelf?    |
+| --------------------------------- | ------------------------ | ---------------------- |
+| Selecting, hovering, inspecting   | **Nothing at all**       | Always                 |
+| Opening menus, reading the roster | **Nothing at all**       | Always                 |
+| A fine turn (`←` `→`, wheel)      | **95 units**             | **Always — see below** |
+| A coarse turn (`Shift`)           | **224 units**            | Risky near the walkway |
+| Dragging a movable instrument     | 95 units (224 if coarse) | Usually fine           |
+| Undo or redo                      | 95 units                 | Always                 |
+| An intake surge (`F`)             | **335 units**            | Risky                  |
 
 > [!NOTE]
 > **The single most useful fact in this guide.** Every instrument on Shelf 02
@@ -479,21 +479,21 @@ Noise is measured as a distance it carries through the water:
 
 ## How a sentry escalates
 
-| State | What it looks like | What is happening |
-|---|---|---|
-| **Dormant** | Drifting slowly | Start of the level only |
-| **Patrolling** | Steady route | Normal |
-| **Suspicious** | Slows, turns toward you | Awareness past 26% |
-| **Alert** | Leaves the route, comes fast | Awareness past 62% |
-| **Searching** | Sweeping back and forth on the spot | Arrived; looking for ~3.4 s |
-| **Settling** | Returning to the route | Giving up |
+| State          | What it looks like                  | What is happening           |
+| -------------- | ----------------------------------- | --------------------------- |
+| **Dormant**    | Drifting slowly                     | Start of the level only     |
+| **Patrolling** | Steady route                        | Normal                      |
+| **Suspicious** | Slows, turns toward you             | Awareness past 26%          |
+| **Alert**      | Leaves the route, comes fast        | Awareness past 62%          |
+| **Searching**  | Sweeping back and forth on the spot | Arrived; looking for ~3.4 s |
+| **Settling**   | Returning to the route              | Giving up                   |
 
 Awareness **falls on its own** whenever nothing is making noise. A single
 careless turn is never fatal — you simply stop and let it bleed off.
 
 > [!WARNING]
 > **What actually gets you caught:** repeated coarse adjustments on an
-> instrument near the walkway *while a sentry is close to it*. Sustained
+> instrument near the walkway _while a sentry is close to it_. Sustained
 > coarse turning at Node C takes roughly **ten seconds** to go from calm to
 > captured. It is not subtle, and the awareness meter shows the whole thing.
 
@@ -518,23 +518,23 @@ repeating cycle. Nothing about them is random.
 
 ## The five phases
 
-| Phase | What you see | Does it block light? |
-|---|---|---|
-| **Open** | Clear channel | No |
-| **Warning** | Amber, crystals seeding | No |
-| **Closing** | Calcite growing across | **Partway through — yes** |
-| **Blocked** | Fully sealed | Yes |
-| **Receding** | Calcite withdrawing | Clears partway through |
+| Phase        | What you see            | Does it block light?      |
+| ------------ | ----------------------- | ------------------------- |
+| **Open**     | Clear channel           | No                        |
+| **Warning**  | Amber, crystals seeding | No                        |
+| **Closing**  | Calcite growing across  | **Partway through — yes** |
+| **Blocked**  | Fully sealed            | Yes                       |
+| **Receding** | Calcite withdrawing     | Clears partway through    |
 
 [DIAGRAM:tide]
 
 ## The actual numbers
 
-| Gate | Guards | Cycle | Dark for | First seals at |
-|---|---|---|---|---|
-| **Upper Gate** | Violet Lock route | 19.3 s | 8.2 s | 7.1 s |
-| **Lower Gate** | Azure Lock route | 18.9 s | 6.5 s | 0.5 s |
-| **Ember Channel** | Ember Lock route | 19.1 s | 6.0 s | immediately |
+| Gate              | Guards            | Cycle  | Dark for | First seals at |
+| ----------------- | ----------------- | ------ | -------- | -------------- |
+| **Upper Gate**    | Violet Lock route | 19.3 s | 8.2 s    | 7.1 s          |
+| **Lower Gate**    | Azure Lock route  | 18.9 s | 6.5 s    | 0.5 s          |
+| **Ember Channel** | Ember Lock route  | 19.1 s | 6.0 s    | immediately    |
 
 Every gate gives you **at least 2.7 seconds of amber warning before light
 actually stops** — the warning phase plus the first part of closing, because
@@ -587,26 +587,26 @@ anything.
   and Tidal locks are quick and gate-free; getting them banked early means a
   gate can never cost you them.
 - **Watch intensity on long routes.** Splitters halve a beam. A lock will say
-  *light arrives but is too faint* if a route is split too many times.
+  _light arrives but is too faint_ if a route is split too many times.
 
 ---
 
 # Troubleshooting
 
-| Problem | Why | Fix |
-|---|---|---|
-| **No light reaches the lock** | The route is broken upstream | Follow the beam back from the lock; the first place it stops is the problem |
-| **The wrong colours arrive** | The feeding node is catching a different pair | Check the grating prism is at 0° first, then the node's aim |
-| **A beam vanishes at a mirror** | It is hitting the dark back face | Rotate the mirror 180° |
-| **A filter is blocking what I need** | Wrong preset | Select it and press `Q`/`E`; the inspector names the current preset |
-| **The lock says it is sealed by a barrier** | A gate is across the corridor | Wait for the cycle, or use an alternative route |
-| **Light arrives but is "too faint"** | Too much splitting or too long a route | Reduce splitting |
-| **A sentry has gone Suspicious** | Something loud happened near it | Stop acting entirely for a few seconds; awareness decays by itself |
-| **I cannot move an instrument** | Most instruments are fixed by the reef | Only instruments showing a movement area can be dragged; everything else rotates or retunes |
-| **The instrument will not rotate** | A filter is selected | Filters tune with `Q`/`E` and never rotate |
-| **Keys do nothing** | The stage does not have focus, or the game is paused | Click once on the stage; check for the pause overlay |
-| **No sound** | Browsers block audio until you interact | Click or press a key once; check `M` has not muted it |
-| **Completely stuck** | — | Press `G` for a hint. Three presses gives you the exact answer |
+| Problem                                     | Why                                                  | Fix                                                                                         |
+| ------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **No light reaches the lock**               | The route is broken upstream                         | Follow the beam back from the lock; the first place it stops is the problem                 |
+| **The wrong colours arrive**                | The feeding node is catching a different pair        | Check the grating prism is at 0° first, then the node's aim                                 |
+| **A beam vanishes at a mirror**             | It is hitting the dark back face                     | Rotate the mirror 180°                                                                      |
+| **A filter is blocking what I need**        | Wrong preset                                         | Select it and press `Q`/`E`; the inspector names the current preset                         |
+| **The lock says it is sealed by a barrier** | A gate is across the corridor                        | Wait for the cycle, or use an alternative route                                             |
+| **Light arrives but is "too faint"**        | Too much splitting or too long a route               | Reduce splitting                                                                            |
+| **A sentry has gone Suspicious**            | Something loud happened near it                      | Stop acting entirely for a few seconds; awareness decays by itself                          |
+| **I cannot move an instrument**             | Most instruments are fixed by the reef               | Only instruments showing a movement area can be dragged; everything else rotates or retunes |
+| **The instrument will not rotate**          | A filter is selected                                 | Filters tune with `Q`/`E` and never rotate                                                  |
+| **Keys do nothing**                         | The stage does not have focus, or the game is paused | Click once on the stage; check for the pause overlay                                        |
+| **No sound**                                | Browsers block audio until you interact              | Click or press a key once; check `M` has not muted it                                       |
+| **Completely stuck**                        | —                                                    | Press `G` for a hint. Three presses gives you the exact answer                              |
 
 ---
 
@@ -617,15 +617,15 @@ anything.
 When every required lock is open the shelf restores: the coral relights and
 the completion screen appears with your statistics.
 
-| Statistic | Meaning |
-|---|---|
-| **Time** | How long the shelf took |
-| **Main objectives** | Required locks opened |
-| **Bonus objective** | Shelf 02 only — the Tidal Lock |
-| **Adjustments** | Every rotation, move and retune |
-| **Hints used** | How many hint tiers you opened |
-| **Loud actions** | Coarse adjustments and surges |
-| **Peak awareness** | The highest any sentry reached |
+| Statistic           | Meaning                         |
+| ------------------- | ------------------------------- |
+| **Time**            | How long the shelf took         |
+| **Main objectives** | Required locks opened           |
+| **Bonus objective** | Shelf 02 only — the Tidal Lock  |
+| **Adjustments**     | Every rotation, move and retune |
+| **Hints used**      | How many hint tiers you opened  |
+| **Loud actions**    | Coarse adjustments and surges   |
+| **Peak awareness**  | The highest any sentry reached  |
 
 A **perfect reading** is every lock on the shelf, bonus included. Your best
 time per shelf is remembered between sessions.
@@ -636,7 +636,7 @@ Only Shelf 02 can be lost, and only one way: a sentry's awareness reaching
 100%. The defeat screen tells you which sentry, and what to do differently.
 
 ![The defeat screen](../screenshots/14-defeat.jpg)
-*Caption: Defeat explains the cause rather than just announcing failure.*
+_Caption: Defeat explains the cause rather than just announcing failure._
 
 ## Restarting and replaying
 

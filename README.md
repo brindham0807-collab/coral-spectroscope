@@ -46,9 +46,9 @@ ago can be sealed, and you will have to find another one or wait.
 
 White light is all seven at once:
 
-| | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
-|---|---|---|---|---|---|---|---|
-| **nm** | 410 | 460 | 495 | 530 | 575 | 605 | 660 |
+|        | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
+| ------ | ------ | ---- | ---- | ----- | ------ | ------ | --- |
+| **nm** | 410    | 460  | 495  | 530   | 575    | 605    | 660 |
 
 Internally each band is one bit, so a beam's colour content is an integer and
 a lock's requirement is a bitmask test. Nothing drifts, and the same inputs
@@ -56,26 +56,26 @@ always give the same result.
 
 ### The instruments
 
-| Instrument | What it does |
-|---|---|
-| **Prism** | Re-emits the full spectrum as a 34° fan along its facing. Green leaves straight ahead, violet trails counter-clockwise, red clockwise. Rotating it aims the whole rainbow. |
-| **Lens** | Collimates. Everything entering the aperture leaves along the lens axis, spectrum intact — so a lens placed between two adjacent bands of a fan catches exactly that pair. |
-| **Mirror** | Reflects off its bright face at an equal angle. Light striking the dark back face is absorbed. |
-| **Filter** | Passes only the bands it is tuned to. Retune with `Q` / `E`. |
-| **Splitter** | Sends one beam straight on and reflects a second copy. |
+| Instrument   | What it does                                                                                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prism**    | Re-emits the full spectrum as a 34° fan along its facing. Green leaves straight ahead, violet trails counter-clockwise, red clockwise. Rotating it aims the whole rainbow. |
+| **Lens**     | Collimates. Everything entering the aperture leaves along the lens axis, spectrum intact — so a lens placed between two adjacent bands of a fan catches exactly that pair. |
+| **Mirror**   | Reflects off its bright face at an equal angle. Light striking the dark back face is absorbed.                                                                             |
+| **Filter**   | Passes only the bands it is tuned to. Retune with `Q` / `E`.                                                                                                               |
+| **Splitter** | Sends one beam straight on and reflects a second copy.                                                                                                                     |
 
 ### Elemental locks
 
 Each lock absorbs one signature and nothing else.
 
-| Lock | Requires |
-|---|---|
-| Azure | Blue + Cyan |
-| Verdant | Green |
-| Solar | Yellow + Orange |
-| Violet | Violet + Blue |
-| Ember | Orange + Red |
-| Tidal | Cyan + Green |
+| Lock    | Requires        |
+| ------- | --------------- |
+| Azure   | Blue + Cyan     |
+| Verdant | Green           |
+| Solar   | Yellow + Orange |
+| Violet  | Violet + Blue   |
+| Ember   | Orange + Red    |
+| Tidal   | Cyan + Green    |
 
 A lock tells you exactly where it stands: the bands it needs, the bands it is
 receiving, what is missing, and a sentence explaining why it is still dark —
@@ -90,12 +90,12 @@ full signature is present, then latches open.
 Every adjustment makes a sound, and how far it carries tells you how risky it
 was:
 
-| Action | Carries |
-|---|---|
-| Selecting or inspecting | Nothing at all |
-| A fine turn | ~95 units |
-| A coarse turn (with `Shift`) | ~224 units |
-| An intake surge (`F`) | ~335 units |
+| Action                       | Carries        |
+| ---------------------------- | -------------- |
+| Selecting or inspecting      | Nothing at all |
+| A fine turn                  | ~95 units      |
+| A coarse turn (with `Shift`) | ~224 units     |
+| An intake surge (`F`)        | ~335 units     |
 
 Sentries escalate through **dormant → patrolling → suspicious → alert →
 searching → recovering**. They investigate where the sound came from rather
@@ -161,17 +161,17 @@ than worked out on paper, and [`tests/walkthrough.test.js`](tests/walkthrough.te
 replays both of them on every CI run, so the published solutions cannot drift
 away from the game.
 
-| Section | What it covers |
-|---|---|
-| 1–2 | The objective, and the seven wavelength bands |
-| 3 | Prism, lens, mirror, filter and splitter — each with its failure modes |
-| 4 | Every working control, mouse and keyboard |
-| 5 | Reading a lock: required, received, missing, and why it is not opening |
-| 6 | **Shelf 01 walkthrough** — four adjustments, start to victory |
-| 7 | **Shelf 02 walkthrough** — eight adjustments, all five locks including the bonus |
-| 8 | Sentry survival: what makes noise, how far it carries, how to stay unheard |
-| 9 | Tide barriers: measured cycle times for all three gates |
-| 10–12 | Tips, troubleshooting, and completion |
+| Section | What it covers                                                                   |
+| ------- | -------------------------------------------------------------------------------- |
+| 1–2     | The objective, and the seven wavelength bands                                    |
+| 3       | Prism, lens, mirror, filter and splitter — each with its failure modes           |
+| 4       | Every working control, mouse and keyboard                                        |
+| 5       | Reading a lock: required, received, missing, and why it is not opening           |
+| 6       | **Shelf 01 walkthrough** — four adjustments, start to victory                    |
+| 7       | **Shelf 02 walkthrough** — eight adjustments, all five locks including the bonus |
+| 8       | Sentry survival: what makes noise, how far it carries, how to stay unheard       |
+| 9       | Tide barriers: measured cycle times for all three gates                          |
+| 10–12   | Tips, troubleshooting, and completion                                            |
 
 ### Quick solutions
 
@@ -223,18 +223,18 @@ something the simulation disagrees with.
 
 ## Controls
 
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Select / inspect | Click a component | `Tab`, `↑` `↓`, `1`–`9` |
-| Rotate | Mouse wheel | `←` `→` (hold `Shift` for a coarse, louder turn) |
-| Move | Drag a movable component | — |
-| Retune a filter | — | `Q` / `E` |
-| Intake surge | — | `F` |
-| Undo / redo | `↶` `↷` buttons | `Z` / `X`, or `Ctrl`/`Cmd`+`Z` |
-| Hint | **Hint** button | `G` |
-| Tutorial: next | **Next** on the card | `N` |
-| Cancel selection | Click empty water | `Escape` |
-| Pause · Restart · Mute · Controls | The HUD buttons | `P` · `R` · `M` · `H` |
+| Action                            | Mouse                    | Keyboard                                         |
+| --------------------------------- | ------------------------ | ------------------------------------------------ |
+| Select / inspect                  | Click a component        | `Tab`, `↑` `↓`, `1`–`9`                          |
+| Rotate                            | Mouse wheel              | `←` `→` (hold `Shift` for a coarse, louder turn) |
+| Move                              | Drag a movable component | —                                                |
+| Retune a filter                   | —                        | `Q` / `E`                                        |
+| Intake surge                      | —                        | `F`                                              |
+| Undo / redo                       | `↶` `↷` buttons          | `Z` / `X`, or `Ctrl`/`Cmd`+`Z`                   |
+| Hint                              | **Hint** button          | `G`                                              |
+| Tutorial: next                    | **Next** on the card     | `N`                                              |
+| Cancel selection                  | Click empty water        | `Escape`                                         |
+| Pause · Restart · Mute · Controls | The HUD buttons          | `P` · `R` · `M` · `H`                            |
 
 Full table, including accessibility notes: **[docs/CONTROLS.md](docs/CONTROLS.md)**
 
@@ -325,7 +325,7 @@ The game is built for mouse and keyboard; touch input is not implemented, and
 narrow or portrait windows get a dismissible advisory rather than a pretend
 mobile layout.
 
-Including what was *not* verified: **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)**
+Including what was _not_ verified: **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)**
 
 ## Deployment
 
@@ -340,12 +340,12 @@ Live at **[reena32.github.io/coral-spectroscope](https://reena32.github.io/coral
 All images in [`docs/screenshots/`](docs/screenshots/) are captures of the
 current build.
 
-| | |
-|---|---|
-| ![Main menu](docs/screenshots/01-main-menu.jpg) **Main menu** | ![Level select](docs/screenshots/02-level-select.jpg) **Reef shelves** |
-| ![Inspector](docs/screenshots/06-level1-prism-inspector.jpg) **Component inspection** | ![Victory](docs/screenshots/09-level1-victory.jpg) **Shelf restored** |
-| ![Defeat](docs/screenshots/14-defeat.jpg) **Caught** | ![Controls](docs/screenshots/16-controls.jpg) **Controls** |
-| ![Player guide](docs/screenshots/18-guide-page.jpg) **How to Play** | ![Guide PDF](docs/screenshots/19-guide-pdf-cover.jpg) **The PDF manual** |
+|                                                                                       |                                                                          |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Main menu](docs/screenshots/01-main-menu.jpg) **Main menu**                         | ![Level select](docs/screenshots/02-level-select.jpg) **Reef shelves**   |
+| ![Inspector](docs/screenshots/06-level1-prism-inspector.jpg) **Component inspection** | ![Victory](docs/screenshots/09-level1-victory.jpg) **Shelf restored**    |
+| ![Defeat](docs/screenshots/14-defeat.jpg) **Caught**                                  | ![Controls](docs/screenshots/16-controls.jpg) **Controls**               |
+| ![Player guide](docs/screenshots/18-guide-page.jpg) **How to Play**                   | ![Guide PDF](docs/screenshots/19-guide-pdf-cover.jpg) **The PDF manual** |
 
 ## Changelog
 

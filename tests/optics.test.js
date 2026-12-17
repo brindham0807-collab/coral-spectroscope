@@ -107,7 +107,9 @@ describe('prism dispersion', () => {
       const prism = comp({ id: 'p', kind: 'prism', x: 400, y: 400, rotationDeg: rotDeg });
       const world = bareWorld({
         components: [prism],
-        sources: [src(400 - 200 * Math.cos(rotDeg * DEG), 400 - 200 * Math.sin(rotDeg * DEG), rotDeg)],
+        sources: [
+          src(400 - 200 * Math.cos(rotDeg * DEG), 400 - 200 * Math.sin(rotDeg * DEG), rotDeg),
+        ],
       });
       const { segments } = traceWorld(world);
       const out = segments.filter((s) => Math.hypot(s.x1 - 400, s.y1 - 400) < 1);
@@ -231,10 +233,7 @@ describe('lens collimation', () => {
     const world = bareWorld({
       components: [lens],
       locks: [target],
-      sources: [
-        src(100, 300, 0, maskOf('blue')),
-        src(400, 50, 90, maskOf('cyan')),
-      ],
+      sources: [src(100, 300, 0, maskOf('blue')), src(400, 50, 90, maskOf('cyan'))],
     });
     const { receipts } = traceWorld(world);
     expect(receipts.get('target').mask).toBe(maskOf('blue', 'cyan'));

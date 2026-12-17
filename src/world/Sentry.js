@@ -10,14 +10,7 @@
  *                 ↑________________________________________|
  */
 
-import {
-  clamp,
-  clamp01,
-  dist,
-  approachAngle,
-  normAngle,
-  lerp,
-} from '../core/MathUtils.js';
+import { clamp, clamp01, dist, approachAngle, normAngle, lerp } from '../core/MathUtils.js';
 
 export const SentryState = Object.freeze({
   DORMANT: 'dormant',

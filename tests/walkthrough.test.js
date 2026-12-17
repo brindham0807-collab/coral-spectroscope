@@ -78,8 +78,9 @@ function playThrough(data, script, { gap = 0, settle = 45 } = {}) {
 describe('published Level 1 walkthrough', () => {
   it('reaches victory from a clean start using only the listed keystrokes', () => {
     const level = playThrough(level1, WALKTHROUGH_1);
-    expect(level.phase, `locks:\n${level.locks.map((l) => `${l.id}=${l.reason}`).join('\n')}`)
-      .toBe(Phase.VICTORY);
+    expect(level.phase, `locks:\n${level.locks.map((l) => `${l.id}=${l.reason}`).join('\n')}`).toBe(
+      Phase.VICTORY,
+    );
     expect(level.locks.every((l) => l.active)).toBe(true);
   });
 
@@ -101,8 +102,9 @@ describe('published Level 1 walkthrough', () => {
 describe('published Level 2 walkthrough', () => {
   it('opens all four main locks and the bonus lock', () => {
     const level = playThrough(level2, WALKTHROUGH_2);
-    expect(level.phase, `locks:\n${level.locks.map((l) => `${l.id}=${l.reason}`).join('\n')}`)
-      .toBe(Phase.VICTORY);
+    expect(level.phase, `locks:\n${level.locks.map((l) => `${l.id}=${l.reason}`).join('\n')}`).toBe(
+      Phase.VICTORY,
+    );
     const s = level.lockSummary;
     expect(s.active).toBe(s.total); // 4/4 main
     expect(s.bonusActive).toBe(s.bonusTotal); // 1/1 bonus
@@ -181,7 +183,9 @@ describe('figures the guide quotes', () => {
     };
     const reach = NOISE.low * level2.noise.baseRadius;
     for (const c of level2.components) {
-      expect(distToRoutes(c.x, c.y), `${c.id} is within fine-adjustment earshot`).toBeGreaterThan(reach);
+      expect(distToRoutes(c.x, c.y), `${c.id} is within fine-adjustment earshot`).toBeGreaterThan(
+        reach,
+      );
     }
   });
 

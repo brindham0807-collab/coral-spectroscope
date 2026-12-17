@@ -131,9 +131,7 @@ export function drawLock(ctx, lock, state) {
     // Required cells get a bright ring; others a faint one.
     ctx.beginPath();
     ctx.arc(cx, cy, 5.4, 0, TAU);
-    ctx.strokeStyle = isRequired
-      ? rgba(PALETTE.nacre, 0.95)
-      : rgba(PALETTE.inkDim, 0.35);
+    ctx.strokeStyle = isRequired ? rgba(PALETTE.nacre, 0.95) : rgba(PALETTE.inkDim, 0.35);
     ctx.lineWidth = isRequired ? 1.8 : 0.9;
     ctx.stroke();
 

@@ -113,10 +113,11 @@ export class Renderer {
         case 'component:rotate':
         case 'component:retune': {
           const c = level.componentById(ev.payload.id);
-          if (c) this.particles.burst(c.x, c.y, ev.payload.coarse ? 16 : 8, PALETTE.cyan, {
-            maxSpeed: ev.payload.coarse ? 120 : 60,
-            life: 0.6,
-          });
+          if (c)
+            this.particles.burst(c.x, c.y, ev.payload.coarse ? 16 : 8, PALETTE.cyan, {
+              maxSpeed: ev.payload.coarse ? 120 : 60,
+              life: 0.6,
+            });
           break;
         }
         case 'component:move': {
@@ -198,10 +199,7 @@ export class Renderer {
     if (level.shakeT > 0 && !this.reduceMotion) {
       const k = level.shakeT;
       const mag = level.shakeMag * k;
-      ctx.translate(
-        Math.sin(this.time * 61) * mag,
-        Math.cos(this.time * 47) * mag * 0.7,
-      );
+      ctx.translate(Math.sin(this.time * 61) * mag, Math.cos(this.time * 47) * mag * 0.7);
     }
 
     // Clip to the stage so nothing bleeds into the letterbox.
@@ -390,15 +388,7 @@ export class Renderer {
     ctx.restore();
 
     // Fanned spectrum.
-    const bands = [
-      '#9b6cff',
-      '#4d7cff',
-      '#45e6ff',
-      '#4ce36e',
-      '#ffe34d',
-      '#ff9c3d',
-      '#ff5a52',
-    ];
+    const bands = ['#9b6cff', '#4d7cff', '#45e6ff', '#4ce36e', '#ffe34d', '#ff9c3d', '#ff5a52'];
     bands.forEach((col, i) => {
       const a = (i / (bands.length - 1) - 0.5) * 0.5 + sweep;
       const len = 700;

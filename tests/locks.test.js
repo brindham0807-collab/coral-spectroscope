@@ -186,7 +186,12 @@ describe('player-facing explanations', () => {
 
   it('every state carries a non-empty reason the player can read', () => {
     const lock = makeLock({ holdTime: 1, forbidden: ['red'] });
-    for (const mask of [MASK_NONE, maskOf('blue'), maskOf('blue', 'cyan', 'red'), maskOf('blue', 'cyan')]) {
+    for (const mask of [
+      MASK_NONE,
+      maskOf('blue'),
+      maskOf('blue', 'cyan', 'red'),
+      maskOf('blue', 'cyan'),
+    ]) {
       updateLocks([lock], receiptsFor(lock, mask), DT);
       expect(lock.reason.length, `state ${lock.state}`).toBeGreaterThan(5);
     }

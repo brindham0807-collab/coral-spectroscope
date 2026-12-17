@@ -271,7 +271,6 @@ export function plateEnds(comp) {
 }
 
 /** Rotation in whole degrees, for the HUD. */
-export const rotationDegrees = (comp) =>
-  Math.round((normAngle(comp.rotation) / TAU) * 360) % 360;
+export const rotationDegrees = (comp) => Math.round((normAngle(comp.rotation) / TAU) * 360) % 360;
 
 export { BANDS };

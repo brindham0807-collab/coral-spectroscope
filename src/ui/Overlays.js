@@ -13,8 +13,7 @@ const DEFEAT_COPY = {
   [DefeatReason.DETECTED]: {
     title: 'The Current Falls Silent',
     sub: 'A sentry traced your disturbance to the node.',
-    body:
-      'Sentries escalate through suspicion before they ever reach you. Fine adjustments (no Shift) are nearly silent, and a surge is heard across the whole shelf — work the nodes furthest from the walkway while a sentry is near, and let its awareness decay before touching anything close.',
+    body: 'Sentries escalate through suspicion before they ever reach you. Fine adjustments (no Shift) are nearly silent, and a surge is heard across the whole shelf — work the nodes furthest from the walkway while a sentry is near, and let its awareness decay before touching anything close.',
   },
   [DefeatReason.OVERLOAD]: {
     title: 'Optical Overload',
@@ -99,10 +98,17 @@ export class Overlays {
           : `Level ${level.data.number} complete — ${level.data.name}`,
       }),
       sum.perfect
-        ? el('div', { class: 'oc-badge', text: '✦ Perfect reading — every lock on the shelf is open' })
+        ? el('div', {
+            class: 'oc-badge',
+            text: '✦ Perfect reading — every lock on the shelf is open',
+          })
         : null,
       el('div', { class: 'overlay-stats' }, [
-        statItem('Time', formatTime(s.time), isNewBest ? 'New best' : bestTime ? `Best ${formatTime(bestTime)}` : null),
+        statItem(
+          'Time',
+          formatTime(s.time),
+          isNewBest ? 'New best' : bestTime ? `Best ${formatTime(bestTime)}` : null,
+        ),
         statItem('Main objectives', `${sum.active} / ${sum.total}`),
         sum.bonusTotal > 0
           ? statItem('Bonus objective', `${sum.bonusActive} / ${sum.bonusTotal}`)
@@ -130,7 +136,10 @@ export class Overlays {
     const s = level.summary;
     const card = el('div', { class: 'cs-panel overlay-card v-lose' }, [
       el('h2', { text: copy.title }),
-      el('div', { class: 'oc-sub', text: s.detectedBy ? `${s.detectedBy}: ${copy.sub}` : copy.sub }),
+      el('div', {
+        class: 'oc-sub',
+        text: s.detectedBy ? `${s.detectedBy}: ${copy.sub}` : copy.sub,
+      }),
       el('div', { class: 'oc-body', text: copy.body }),
       el('div', { class: 'overlay-stats' }, [
         statItem('Survived', formatTime(s.time)),

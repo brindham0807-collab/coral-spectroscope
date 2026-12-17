@@ -493,7 +493,9 @@ export class Game {
 
       cycleSelection: ({ dir }) => {
         if (!this.level) return;
-        const list = this.level.components.filter((c) => c.rotatable || c.movable || c.def.cyclable);
+        const list = this.level.components.filter(
+          (c) => c.rotatable || c.movable || c.def.cyclable,
+        );
         if (list.length === 0) return;
         const at = list.findIndex((c) => c.id === this.level.selectedId);
         const next = (((at + dir) % list.length) + list.length) % list.length;

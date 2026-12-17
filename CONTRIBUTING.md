@@ -13,14 +13,14 @@ npm run dev      # http://localhost:5173
 
 Node 20.19 or newer (`.nvmrc` pins 22, which is what CI uses).
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Dev server with hot reload |
-| `npm run build` | Production bundle into `dist/` |
-| `npm run preview` | Serve the built bundle |
-| `npm test` | The full regression suite |
-| `npm run test:watch` | The suite, re-running on change |
-| `npm run guide` | Rebuild the player guide PDF (needs Python + reportlab) |
+| Command                | What it does                                                            |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`          | Dev server with hot reload                                              |
+| `npm run build`        | Production bundle into `dist/`                                          |
+| `npm run preview`      | Serve the built bundle                                                  |
+| `npm test`             | The full regression suite                                               |
+| `npm run test:watch`   | The suite, re-running on change                                         |
+| `npm run guide`        | Rebuild the player guide PDF (needs Python + reportlab)                 |
 | `npm run guide:verify` | Check the built PDF for clipped text, blank pages, bad contents entries |
 
 ## How the project is laid out
@@ -63,7 +63,7 @@ New behaviour needs a test. Bug fixes need the test that would have caught it.
 - ES modules, two-space indent, LF endings (`.editorconfig` has the rest).
 - No runtime dependencies. The game ships zero. A dev dependency needs a
   reason in the pull request.
-- Comments explain *why*, not *what*. The code already says what.
+- Comments explain _why_, not _what_. The code already says what.
 
 ## Reporting a bug
 

@@ -293,7 +293,8 @@ export class AudioEngine {
     const osc = ctx.createOscillator();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, t0);
-    if (glide) osc.frequency.exponentialRampToValueAtTime(Math.max(20, freq * glide), t0 + duration);
+    if (glide)
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freq * glide), t0 + duration);
 
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t0);
@@ -510,7 +511,14 @@ export class AudioEngine {
   /** A lock refusing a wavelength. */
   lockRejected() {
     if (!this._throttle('reject', 500)) return;
-    this._tone({ freq: 196, type: 'sawtooth', duration: 0.26, gain: 0.07, glide: 0.72, filter: { type: 'lowpass', freq: 900 } });
+    this._tone({
+      freq: 196,
+      type: 'sawtooth',
+      duration: 0.26,
+      gain: 0.07,
+      glide: 0.72,
+      filter: { type: 'lowpass', freq: 900 },
+    });
   }
 
   /** Calcite growing across a channel. */
@@ -563,7 +571,15 @@ export class AudioEngine {
   /** A sentry moving — a soft pulsed wash, panned to its position. */
   sentryMove(pan = 0) {
     if (!this._throttle('sentry', 900)) return;
-    this._noise({ duration: 0.35, gain: 0.045, type: 'bandpass', freq: 520, sweepTo: 240, q: 2, pan });
+    this._noise({
+      duration: 0.35,
+      gain: 0.045,
+      type: 'bandpass',
+      freq: 520,
+      sweepTo: 240,
+      q: 2,
+      pan,
+    });
   }
 
   /** A sentry becoming suspicious. */

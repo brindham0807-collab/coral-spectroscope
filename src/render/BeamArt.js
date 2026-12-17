@@ -65,7 +65,7 @@ export function drawBeams(ctx, segments, time, opts = {}) {
     const ny = dx / len;
     const spread = coreWidth(s.mask, s.intensity) * 1.15;
     bands.forEach((b, i) => {
-      const off = ((i / Math.max(1, bands.length - 1)) - 0.5) * 2 * spread;
+      const off = (i / Math.max(1, bands.length - 1) - 0.5) * 2 * spread;
       ctx.strokeStyle = rgba(b.css, 0.3 * s.intensity);
       ctx.lineWidth = 1.1;
       ctx.beginPath();

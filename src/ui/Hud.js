@@ -204,23 +204,19 @@ export class Hud {
     const progress = el('div', { class: 'lock-progress' }, [el('i', {})]);
     const note = el('div', { class: 'lock-note', text: '' });
 
-    const row = el(
-      'div',
-      { class: 'lock-item', 'data-lock': lock.id },
-      [
-        el('div', { class: 'li-head' }, [
-          el('span', {
-            class: 'li-name',
-            text: `${lock.elementDef.glyph} ${lock.name}${lock.optional ? ' (bonus)' : ''}`,
-          }),
-          state,
-        ]),
-        requiredRow,
-        receivedRow,
-        progress,
-        note,
-      ],
-    );
+    const row = el('div', { class: 'lock-item', 'data-lock': lock.id }, [
+      el('div', { class: 'li-head' }, [
+        el('span', {
+          class: 'li-name',
+          text: `${lock.elementDef.glyph} ${lock.name}${lock.optional ? ' (bonus)' : ''}`,
+        }),
+        state,
+      ]),
+      requiredRow,
+      receivedRow,
+      progress,
+      note,
+    ]);
 
     this.lockRows.set(lock.id, {
       row,
@@ -298,7 +294,9 @@ export class Hud {
     p.title.textContent = hint.title;
     p.text.textContent = hint.text;
     p.more.textContent =
-      hint.tier < level.maxHintTier ? 'Press Hint again for more detail.' : 'This is the full answer.';
+      hint.tier < level.maxHintTier
+        ? 'Press Hint again for more detail.'
+        : 'This is the full answer.';
   }
 
   _updateLocks(level) {
@@ -331,11 +329,7 @@ export class Hud {
           reqChip._on = reqOn;
           reqChip._forbidden = forbidden === 1;
           reqChip.classList.toggle('is-off', !reqOn && !forbidden);
-          reqChip.style.background = forbidden
-            ? 'rgba(255,107,99,0.3)'
-            : reqOn
-              ? BANDS[i].css
-              : '';
+          reqChip.style.background = forbidden ? 'rgba(255,107,99,0.3)' : reqOn ? BANDS[i].css : '';
           reqChip.textContent = forbidden ? '✕' : BANDS[i].short;
           reqChip.style.color = reqOn && !forbidden ? 'rgba(2,8,14,0.85)' : '';
         }
@@ -364,8 +358,7 @@ export class Hud {
       if (ins.name.textContent !== 'Nothing selected') {
         ins.kind.textContent = '—';
         ins.name.textContent = 'Nothing selected';
-        ins.desc.textContent =
-          'Click a component, or press Tab to cycle through the network.';
+        ins.desc.textContent = 'Click a component, or press Tab to cycle through the network.';
         clear(ins.stats);
         ins.hint.textContent = '';
       }
@@ -422,7 +415,8 @@ export class Hud {
       const p = level.noise.pressure;
       c.value.className = 'sc-value ' + (p > 0.6 ? 'v-bad' : p > 0.25 ? 'v-warn' : 'v-calm');
       c.bar.style.width = `${Math.round(p * 100)}%`;
-      c.bar.style.background = p > 0.6 ? 'var(--coral)' : p > 0.25 ? 'var(--amber)' : 'var(--turquoise)';
+      c.bar.style.background =
+        p > 0.6 ? 'var(--coral)' : p > 0.25 ? 'var(--amber)' : 'var(--turquoise)';
     }
 
     if (cards.tide) {

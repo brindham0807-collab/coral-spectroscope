@@ -73,8 +73,8 @@ src/
 Seven bands, one bit each:
 
 | Band | Violet | Blue | Cyan | Green | Yellow | Orange | Red |
-|---|---|---|---|---|---|---|---|
-| Bit | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+| ---- | ------ | ---- | ---- | ----- | ------ | ------ | --- |
+| Bit  | 1      | 2    | 4    | 8     | 16     | 32     | 64  |
 
 White light is `MASK_WHITE = 127`. A filter is a bitwise AND. A lock's
 signature is satisfied when `(received & required) === required`. "Missing
@@ -130,7 +130,7 @@ hint tier and the undo stack — so no stale state can survive.
 
 A step declares how it advances: `acknowledge`, `timer`, `select`, `rotate`,
 `retune`, `move`, `lit`, `lockActive` or `lockCount`. Interaction gates are
-satisfied only by events that arrive *while that step is current*, so an
+satisfied only by events that arrive _while that step is current_, so an
 earlier action cannot satisfy a later step. Any step may declare a `fallback`
 in seconds as a safety valve. `validateSteps()` runs against real level data in
 the test suite and rejects a gate that could never fire.

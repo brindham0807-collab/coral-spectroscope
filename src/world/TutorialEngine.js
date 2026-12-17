@@ -19,14 +19,14 @@
 /** Conditions a step may wait on. Each maps to one predicate below. */
 export const Advance = Object.freeze({
   ACKNOWLEDGE: 'acknowledge', // player presses Next
-  TIMER: 'timer',             // seconds elapse
-  SELECT: 'select',           // a named component becomes selected
-  ROTATE: 'rotate',           // a named component is rotated
-  RETUNE: 'retune',           // a named filter is retuned
-  MOVE: 'move',               // a named component is dragged
-  LIT: 'lit',                 // a named component is carrying light
-  LOCK_ACTIVE: 'lockActive',  // a named lock latches open
-  LOCK_COUNT: 'lockCount',    // N locks are open
+  TIMER: 'timer', // seconds elapse
+  SELECT: 'select', // a named component becomes selected
+  ROTATE: 'rotate', // a named component is rotated
+  RETUNE: 'retune', // a named filter is retuned
+  MOVE: 'move', // a named component is dragged
+  LIT: 'lit', // a named component is carrying light
+  LOCK_ACTIVE: 'lockActive', // a named lock latches open
+  LOCK_COUNT: 'lockCount', // N locks are open
 });
 
 /** Conditions that need a target id, and what kind of id it must be. */
@@ -78,7 +78,9 @@ export function validateSteps(steps, level) {
 
     const kind = TARGET_KIND[adv.on];
     if (kind === 'component' && !componentIds.has(adv.target)) {
-      problems.push(`${where}: waits on component "${adv.target}", which this level has no such component`);
+      problems.push(
+        `${where}: waits on component "${adv.target}", which this level has no such component`,
+      );
     }
     if (kind === 'lock' && !lockIds.has(adv.target)) {
       problems.push(`${where}: waits on lock "${adv.target}", which this level does not contain`);

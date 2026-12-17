@@ -89,7 +89,12 @@ export function drawSentry(ctx, sentry, state) {
     const len = bell * (1.5 + (i % 2) * 0.6) * (1 + alertness * 0.3);
     ctx.beginPath();
     ctx.moveTo(off * 0.6, bell * 0.45);
-    ctx.quadraticCurveTo(off + wave, bell * 0.45 + len * 0.55, off * 0.8 + wave * 1.6, bell * 0.45 + len);
+    ctx.quadraticCurveTo(
+      off + wave,
+      bell * 0.45 + len * 0.55,
+      off * 0.8 + wave * 1.6,
+      bell * 0.45 + len,
+    );
     ctx.strokeStyle = rgba(style.color, 0.26 + alertness * 0.22);
     ctx.lineWidth = 1.6;
     ctx.lineCap = 'round';
@@ -281,7 +286,8 @@ export function drawNoiseEvents(ctx, noise) {
     const fade = (1 - p) * e.loudness;
     if (fade < 0.02) continue;
 
-    const tone = e.loudness > 0.62 ? PALETTE.coral : e.loudness > 0.34 ? PALETTE.amber : PALETTE.turquoise;
+    const tone =
+      e.loudness > 0.62 ? PALETTE.coral : e.loudness > 0.34 ? PALETTE.amber : PALETTE.turquoise;
 
     ctx.beginPath();
     ctx.arc(e.x, e.y, r, 0, TAU);
