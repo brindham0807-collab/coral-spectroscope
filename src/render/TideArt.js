@@ -8,7 +8,7 @@
  * a countdown, never a surprise.
  */
 
-import { TAU, clamp01, lerp } from '../core/MathUtils.js';
+import { TAU } from '../core/MathUtils.js';
 import { PALETTE, rgba } from './Palette.js';
 import { Random } from '../core/Random.js';
 import { TideState, timeToNextPhase, timeUntilClear } from '../world/TideSystem.js';
@@ -182,7 +182,7 @@ function drawCalcite(ctx, barrier, t) {
   ctx.restore();
 }
 
-function drawBarrierStatus(ctx, barrier, t) {
+function drawBarrierStatus(ctx, barrier, _t) {
   const label =
     barrier.state === TideState.WARNING
       ? `SEALING ${timeToNextPhase(barrier).toFixed(1)}s`

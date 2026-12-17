@@ -379,20 +379,22 @@ export class LevelState {
     return true;
   }
 
-  /** Nudge a movable component. Dragging reports movement through here. */
-  moveComponent(id, x, y, coarse = false) {
+  /**
+   * Nudge a movable component. Dragging reports movement through here.
+   *
+   * There is deliberately no loudness argument: a drag emits one sound when
+   * it finishes, in commitMove, rather than one per frame.
+   */
+  moveComponent(id, x, y) {
     const c = this.componentById(id);
     if (!c || !c.movable || this.phase !== Phase.PLAYING) return false;
     const b = c.bounds;
-    let nx = x;
-    let ny = y;
-    if (b) {
-      nx = clamp(x, b.x, b.x + b.w);
-      ny = clamp(y, b.y, b.y + b.h);
-    } else {
-      nx = clamp(x, this.bounds.x + 24, this.bounds.x + this.bounds.w - 24);
-      ny = clamp(y, this.bounds.y + 24, this.bounds.y + this.bounds.h - 24);
-    }
+    const nx = b
+      ? clamp(x, b.x, b.x + b.w)
+      : clamp(x, this.bounds.x + 24, this.bounds.x + this.bounds.w - 24);
+    const ny = b
+      ? clamp(y, b.y, b.y + b.h)
+      : clamp(y, this.bounds.y + 24, this.bounds.y + this.bounds.h - 24);
     const moved = dist(c.x, c.y, nx, ny);
     if (moved < 0.01) return false;
     c.x = nx;

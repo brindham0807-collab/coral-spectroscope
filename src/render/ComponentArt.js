@@ -142,7 +142,7 @@ function drawBlockedBadge(ctx, comp, t) {
 /* prism                                                                  */
 /* ====================================================================== */
 
-function paintPrism(ctx, comp, t, state) {
+function paintPrism(ctx, comp, t) {
   const r = comp.def.radius;
   const lit = comp.glow;
   ctx.save();
@@ -362,7 +362,7 @@ function paintSplitter(ctx, comp, t) {
 /* lens                                                                   */
 /* ====================================================================== */
 
-function paintLens(ctx, comp, t) {
+function paintLens(ctx, comp, _t) {
   const r = comp.def.radius;
   const lit = comp.glow;
   ctx.save();
@@ -431,7 +431,7 @@ function paintLens(ctx, comp, t) {
 /* filter                                                                 */
 /* ====================================================================== */
 
-function paintFilter(ctx, comp, t) {
+function paintFilter(ctx, comp, _t) {
   const r = comp.def.radius;
   const lit = comp.glow;
   const bands = maskToBands(comp.passMask);

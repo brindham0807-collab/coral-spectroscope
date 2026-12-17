@@ -185,7 +185,6 @@ export class InputManager {
     const target = e.target;
     if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
 
-    const key = e.key;
     const code = e.code;
     const repeat = e.repeat;
     this._keysDown.add(code);

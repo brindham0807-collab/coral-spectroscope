@@ -8,7 +8,7 @@
  * requires, what it is receiving, and what it refuses.
  */
 
-import { TAU, clamp01, lerp } from '../core/MathUtils.js';
+import { TAU, clamp01 } from '../core/MathUtils.js';
 import { PALETTE, rgba } from './Palette.js';
 import { BANDS, maskToBands, rgbaString, maskColor } from '../optics/Spectrum.js';
 import { LockState } from '../optics/LockValidator.js';
@@ -283,7 +283,7 @@ function drawCoralCrown(ctx, lock, t, r) {
 }
 
 /** Floating name plate beneath a lock, for at-a-glance identification. */
-export function drawLockLabel(ctx, lock, state) {
+export function drawLockLabel(ctx, lock) {
   const y = lock.y + lock.radius + 36;
   ctx.save();
   ctx.font = '600 11px "Segoe UI", system-ui, sans-serif';

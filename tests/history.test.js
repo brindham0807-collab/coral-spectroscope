@@ -9,7 +9,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { makeLevel, run } from './helpers.js';
-import { History, snapshot, sameSnapshot } from '../src/world/History.js';
+import { History, sameSnapshot } from '../src/world/History.js';
 import { level1 } from '../src/levels/level1.js';
 import { level2 } from '../src/levels/level2.js';
 

@@ -272,7 +272,7 @@ function drawStateGlyph(ctx, style, y, t, alertness) {
 }
 
 /** Expanding rings for live noise events, matched to what sentries hear. */
-export function drawNoiseEvents(ctx, noise, time) {
+export function drawNoiseEvents(ctx, noise) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   for (const e of noise.events) {

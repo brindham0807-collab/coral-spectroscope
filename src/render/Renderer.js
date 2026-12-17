@@ -20,7 +20,7 @@ import { drawLock, drawLockLabel } from './LockArt.js';
 import { drawSentry, drawPatrolRoute, drawNoiseEvents } from './SentryArt.js';
 import { drawBarrier, drawOccluderEdges } from './TideArt.js';
 import { ParticleField } from './Particles.js';
-import { clamp01, TAU } from '../core/MathUtils.js';
+import { clamp01 } from '../core/MathUtils.js';
 import { Phase, DefeatReason } from '../world/LevelState.js';
 
 export class Renderer {
@@ -241,11 +241,11 @@ export class Renderer {
 
     /* ---- locks -------------------------------------------------------- */
     for (const l of level.locks) drawLock(ctx, l, state);
-    for (const l of level.locks) drawLockLabel(ctx, l, state);
+    for (const l of level.locks) drawLockLabel(ctx, l);
 
     /* ---- living reef ----------------------------------------------------- */
     for (const s of level.sentries) drawSentry(ctx, s, state);
-    if (level.noise.events.length) drawNoiseEvents(ctx, level.noise, this.time);
+    if (level.noise.events.length) drawNoiseEvents(ctx, level.noise);
 
     /* ---- contextual focus (tutorial / hint) --------------------------------- */
     const focus = view.focus ?? null;

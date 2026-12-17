@@ -101,7 +101,7 @@ describe('the published walkthroughs match the executed ones', () => {
     walkthrough.map((step) => {
       if (step.rotate !== undefined) {
         const key = step.rotate < 0 ? '←' : '→';
-        return `${key} × ${Math.abs(step.rotate)}`.replace(' ', ' ');
+        return `${key} × ${Math.abs(step.rotate)}`;
       }
       const key = step.retune < 0 ? 'Q' : 'E';
       return `${key} × ${Math.abs(step.retune)}`;
