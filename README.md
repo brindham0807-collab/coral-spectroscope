@@ -10,7 +10,7 @@ calcifying barriers seal your routes behind you.**
 
 [![Player guide](https://img.shields.io/badge/📖_Player_guide-26_page_PDF-ffc46b)](docs/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf)
 
-[![Tests](https://img.shields.io/badge/tests-253_passing-4ce36e)](docs/TEST_REPORT.md)
+[![Tests](https://img.shields.io/badge/tests-264_passing-4ce36e)](docs/TEST_REPORT.md)
 [![Build](https://github.com/reena32/coral-spectroscope/actions/workflows/deploy.yml/badge.svg)](https://github.com/reena32/coral-spectroscope/actions/workflows/deploy.yml)
 [![Dependencies](https://img.shields.io/badge/runtime_deps-0-4fe3d0)](package.json)
 [![Licence](https://img.shields.io/badge/licence-MIT-9b8cff)](LICENSE)
@@ -260,13 +260,23 @@ The build is a static bundle — 154 kB of JavaScript, 18 kB of CSS and a 2 kB
 HTML shell, **about 54 kB gzipped in total** — with no backend and nothing
 fetched at runtime.
 
+### Linting and formatting
+
+```bash
+npm run lint          # ESLint
+npm run format:check  # Prettier
+```
+
+Both run in CI before the test suite. `npm run lint:fix` and `npm run format`
+apply what they can.
+
 ### Tests
 
 ```bash
 npm test
 ```
 
-**253 tests across 10 files, all passing.** They run headlessly against the
+**264 tests across 11 files, all passing.** They run headlessly against the
 simulation — no browser needed — and the same suite runs on Ubuntu with Node
 22 on every push. Full breakdown, including the bugs the tests caught:
 **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**
