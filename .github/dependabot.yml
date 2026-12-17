@@ -7,7 +7,7 @@ updates:
       interval: monthly
     open-pull-requests-limit: 5
     commit-message:
-      prefix: "Bump"
+      prefix: 'Bump'
     groups:
       dev-dependencies:
         patterns:
@@ -18,4 +18,4 @@ updates:
     schedule:
       interval: monthly
     commit-message:
-      prefix: "Bump"
+      prefix: 'Bump'

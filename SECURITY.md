@@ -18,15 +18,15 @@ The deployed site always tracks `main`. Only the latest release receives
 fixes.
 
 | Version | Supported |
-|---|---|
-| 1.2.x | Yes |
-| < 1.2 | No |
+| ------- | --------- |
+| 1.2.x   | Yes       |
+| < 1.2   | No        |
 
 ## Reporting a vulnerability
 
 Please **do not open a public issue** for a security problem.
 
-Use GitHub's private reporting — *Security* → *Report a vulnerability* on
+Use GitHub's private reporting — _Security_ → _Report a vulnerability_ on
 this repository — or contact the maintainer through their GitHub profile.
 
 Include what you found, how to reproduce it, and what an attacker could do

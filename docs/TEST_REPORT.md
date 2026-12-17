@@ -22,6 +22,7 @@ npm test
 | `tests/hints.test.js`       |    18 | The three hint tiers, contextual accuracy, agreement with the authored solution                                                                                                                     |
 | `tests/guide.test.js`       |    30 | The published guide against the implementation: PDF present and valid, every documented adjustment matches the executed walkthrough, noise distances, filter presets, bound keys, all links resolve |
 | `tests/history.test.js`     |    18 | Undo and redo, snapshot integrity, depth limit, what undo deliberately does _not_ rewind                                                                                                            |
+| `tests/progress.test.js`    |    11 | Stored progress, malformed storage, best times kept only when faster, replay not double-listing                                                                                                     |
 | `tests/walkthrough.test.js` |    15 | Both published walkthroughs replayed to victory, exact orientations, adjustment counts, sentry silence, tide timings, a reachable defeat                                                            |
 
 ## The player guide is tested, not just written
