@@ -5,6 +5,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Pull requests get the same lint, format, test and build gates. They do
+  # not deploy: the publish job below is restricted to pushes.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +19,9 @@ permissions:
 # Let a newer push supersede an in-flight deploy, but never cancel one that is
 # already uploading — a half-published site is worse than a stale one.
 concurrency:
-  group: pages
+  # Keyed by ref so a pull request's checks never queue behind, or block, a
+  # deploy of main.
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -63,15 +69,18 @@ jobs:
       # Pages is enabled on the repository with "GitHub Actions" as its source;
       # this step only reads that configuration back for the upload.
       - name: Configure Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload the bundle
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     name: Deploy
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
