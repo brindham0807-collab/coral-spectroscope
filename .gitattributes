@@ -1,0 +1,16 @@
+# Normalise line endings.
+#
+# Without this, core.autocrlf on Windows gives the working copy CRLF while
+# the repository and CI see LF. Prettier is configured endOfLine: lf, so the
+# format check then fails locally on Windows and passes in CI -- or worse,
+# looks broken when it is not.
+* text=auto eol=lf
+
+# Binary: never touch these.
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary
