@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Play the game
+    url: https://reena32.github.io/coral-spectroscope/
+    about: The live build, if you want to check the behaviour before reporting.
+  - name: The player guide
+    url: https://reena32.github.io/coral-spectroscope/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf
+    about: Both walkthroughs and a troubleshooting section — worth a look if you are stuck rather than hitting a bug.
+  - name: Report a security problem
+    url: https://github.com/reena32/coral-spectroscope/security/advisories/new
+    about: Please report privately, not as a public issue.

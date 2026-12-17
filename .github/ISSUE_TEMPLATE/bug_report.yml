@@ -1,0 +1,64 @@
+name: Bug report
+description: Something in the game behaves wrongly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a puzzle problem, the level and the
+        component orientations are usually enough to reproduce it.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      placeholder: The Azure Lock stayed dormant even though blue and cyan were both arriving.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The instruments you touched and the orientations you left them at.
+      placeholder: |
+        1. Start Shelf 01
+        2. Turn the prism to 0 degrees
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: level
+    attributes:
+      label: Where
+      options:
+        - Shelf 01 — The First Dispersion
+        - Shelf 02 — The Silent Current
+        - Main menu or settings
+        - The player guide
+        - Somewhere else
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 142 on Windows 11
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Anything red in the browser's developer console. Optional.
+      render: text

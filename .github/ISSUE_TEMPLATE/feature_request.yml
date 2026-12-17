@@ -1,0 +1,26 @@
+name: Idea or improvement
+description: Suggest something the game could do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is awkward at the moment
+      description: Describe the problem rather than the solution, if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like instead
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Have you considered
+      options:
+        - label: This should not need a runtime dependency — the game ships zero
+        - label: This should not make either level unsolvable or unfair
