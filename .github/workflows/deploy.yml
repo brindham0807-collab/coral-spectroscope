@@ -47,6 +47,17 @@ jobs:
       - name: Build the production bundle
         run: npm run build
 
+      # The guide is emitted by a Vite plugin, which only warns if the PDF
+      # is missing. Without this the site would deploy with a dead
+      # Download PDF button and nothing would fail.
+      - name: Check the player guide shipped with the bundle
+        run: |
+          pdf="dist/player-guide/Coral-Spectroscope-Complete-Player-Guide.pdf"
+          test -f "$pdf" || { echo "::error::$pdf missing from the bundle"; exit 1; }
+          cmp -s "$pdf" "docs/player-guide/$(basename "$pdf")" \
+            || { echo "::error::bundled guide differs from the committed one"; exit 1; }
+          echo "player guide shipped: $(wc -c < "$pdf") bytes"
+
       # vite.config.js sets `base: './'`, so the bundle already works from the
       # /coral-spectroscope/ subpath and needs no base-path injection here.
       # Pages is enabled on the repository with "GitHub Actions" as its source;
